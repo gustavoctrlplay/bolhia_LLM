@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robô das Palavras</title>
+<style>
+:root{--bg:#f4f5ff;--card:#fff;--ink:#17214a;--soft:#5b6490;--line:#dfe2f7;--accent:#5b6cf0;--sun:#ffcc33;--ok:#1f9d6b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101536;--card:#1a2152;--ink:#f1f3ff;--soft:#aab2e6;--line:#303a7a;--accent:#8c98ff;--ok:#4fd9a0;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:28px;margin:8px 0 4px}
+.topbar{display:flex;justify-content:flex-end}
+.topbar button{min-height:40px;padding:6px 14px;font-size:16px}
+.hero{display:flex;align-items:center;gap:14px}
+.hero .mascot{position:relative;flex:none;width:150px;background:none;border:0;padding:0;min-height:0;cursor:pointer}
+.mslot{min-height:58px;margin-top:6px}
+.mbubble{position:relative;display:inline-block;max-width:100%;background:#fff;color:#17214a;border:2px solid var(--sun);border-radius:14px;padding:8px 12px;font-weight:800;font-size:16px;line-height:1.35;margin-left:30px;transition:opacity .3s}
+.mbubble::before{content:"";position:absolute;left:24px;top:-9px;border:7px solid transparent;border-top:0;border-bottom-color:var(--sun)}
+.mbubble.off{opacity:0}
+.bolhia{display:block;width:100%;height:auto;overflow:visible}
+.bolhia .float{animation:b-float 3s ease-in-out infinite}
+.bolhia .eyes{animation:b-blink 3.8s infinite;transform-box:fill-box;transform-origin:center}
+.bolhia .wingL{animation:b-flapL 2.6s ease-in-out infinite;transform-origin:62px 66px}
+.bolhia .wingR{animation:b-flapR 2.6s ease-in-out infinite;transform-origin:138px 66px}
+.bolhia .halo{animation:b-halo 2.2s ease-in-out infinite}
+.bolhia.cheer .float{animation:b-jump 1s}
+.bolhia.cheer .wingL{animation:b-flapL .25s 4}
+.bolhia.cheer .wingR{animation:b-flapR .25s 4}
+@keyframes b-float{50%{transform:translateY(-5px)}}
+@keyframes b-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes b-flapL{50%{transform:rotate(-9deg)}}
+@keyframes b-flapR{50%{transform:rotate(9deg)}}
+@keyframes b-halo{50%{transform:translateY(-3px)}}
+@keyframes b-jump{30%{transform:translateY(-20px) rotate(-6deg)}60%{transform:translateY(-8px) rotate(6deg)}}
+.b3d{display:block;aspect-ratio:1.15}.b3d canvas{width:100%;height:100%;display:block}
+.small-bot{flex:none;width:90px}
+.pass .b3d{width:150px;margin:0 auto}
+@media(max-width:560px){.hero{flex-direction:column;text-align:center;gap:6px}.hero .mascot{width:130px}}
+h2{font-size:20px;margin:0 0 8px}
+p{margin:0 0 8px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:14px 0}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 16px;cursor:pointer;min-height:48px}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.missions{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.missions li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--bg);border:2px solid transparent}
+.missions li.done{border-color:var(--ok)}
+.missions .chk{font-size:24px;width:32px;text-align:center}
+.books{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.books button{flex:1 1 150px}
+.robot{display:flex;gap:12px;align-items:center}
+.bot{font-size:48px;line-height:1}
+.bubble{background:var(--bg);border-radius:16px;padding:10px 14px;flex:1}
+.sentence{font-size:30px;font-weight:800;min-height:56px;margin:12px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sentence span{background:var(--sun);color:#17214a;padding:2px 12px;border-radius:12px;animation:pop .25s}
+.sentence .blank{background:transparent;color:var(--soft);border:3px dashed var(--line)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:110px 1fr 48px;gap:10px;align-items:center;text-align:left;padding:6px 12px}
+.opt .bar{height:16px;background:var(--bg);border-radius:99px;overflow:hidden}
+.opt .bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.opt .pct{text-align:right;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+details{margin-top:10px;color:var(--soft)}
+summary{cursor:pointer;font-weight:700}
+details ul{margin:8px 0 0;padding-left:22px}
+.pass{text-align:center;border-color:var(--sun);background:linear-gradient(135deg,var(--card),#ffcc3333)}
+.pass .big{font-size:56px}
+.think li{margin-bottom:6px}
+@media(max-width:480px){body{font-size:17px}.sentence{font-size:24px}.opt{grid-template-columns:88px 1fr 42px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<audio id="bgm" src="audio.mp3" loop preload="auto" autoplay></audio>
+<div class="topbar"><button type="button" id="toggleAudio" aria-pressed="false">🔊 Som: ligado</button></div>
+<div class="hero">
+  <button type="button" class="mascot" id="mascot" aria-label="Conversar com Bolhia"><span id="heroBot"></span></button>
+  <div>
+    <h1>Robô das Palavras</h1>
+    <p>Com o Bolhia! Os chats de IA, como o Claude, são <b>LLMs</b>. Eles escrevem <b>adivinhando a próxima palavra</b>, uma de cada vez. Vem testar!</p>
+  </div>
+</div>
+<div class="mslot"><div class="mbubble" id="mbubble" aria-live="polite"></div></div>
+
+<section class="card" aria-label="Missões">
+  <h2>Suas missões</h2>
+  <ul class="missions">
+    <li id="m1"><span class="chk">⬜</span><span><b>1.</b> Monte uma frase escolhendo as palavras.</span></li>
+    <li id="m2"><span class="chk">⬜</span><span><b>2.</b> Termine uma frase em <b>cada livro</b> e veja o que muda.</span></li>
+    <li id="m3"><span class="chk">⬜</span><span><b>3.</b> Aperte <b>🎲 Robô escolhe</b> 3 vezes.</span></li>
+  </ul>
+</section>
+
+<section class="card" aria-label="Robô">
+  <h2>📚 Qual livro o robô leu?</h2>
+  <div class="books" id="books"></div>
+  <details><summary>Espiar o livro</summary><ul id="peek"></ul></details>
+
+  <div class="robot" style="margin-top:14px">
+    <div class="small-bot" id="cardBot" aria-hidden="true"></div>
+    <div class="bubble" id="say" aria-live="polite"></div>
+  </div>
+
+  <div class="sentence" id="sentence" aria-live="polite"></div>
+  <div class="opts" id="opts"></div>
+  <div class="row">
+    <button id="auto">🎲 Robô escolhe</button>
+    <button id="again">🔄 Nova frase</button>
+  </div>
+</section>
+
+<section class="card pass" id="pass" hidden>
+  <div id="passBot" aria-hidden="true"></div>
+  <h2>Seu terceiro passe está liberado!</h2>
+  <p>Você mostrou que sabe como um LLM escreve.</p>
+</section>
+
+<section class="card think">
+  <h2>💡 Para pensar</h2>
+  <ul>
+    <li>O robô <b>não entende</b> a frase como você. Ele só vê quais palavras costumam vir depois.</li>
+    <li>Com outro livro, os palpites mudam. Os LLMs aprendem com <b>muitos</b> textos.</li>
+    <li>Ele pode errar e inventar coisas. Sempre confira com um adulto ou um livro!</li>
+  </ul>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+
+/* ---------- Bolhia, o mascote (desenhado em SVG) ---------- */
+const BOLHIA_SVG=`<svg class="bolhia" viewBox="0 0 200 180" role="img" aria-label="Bolhia, um robô branco com visor escuro, fones roxos e asinhas de cristal">
+<g class="float">
+ <g class="wingL"><polygon points="64,74 34,22 78,56" fill="#4fe3f5" fill-opacity=".85" stroke="#b9f6ff" stroke-width="2" stroke-linejoin="round"/></g>
+ <g class="wingR"><polygon points="136,74 166,22 122,56" fill="#4fe3f5" fill-opacity=".85" stroke="#b9f6ff" stroke-width="2" stroke-linejoin="round"/></g>
+ <polygon points="70,122 92,122 76,162" fill="#4fe3f5" fill-opacity=".85" stroke="#b9f6ff" stroke-width="2" stroke-linejoin="round"/>
+ <polygon points="130,122 108,122 124,162" fill="#4fe3f5" fill-opacity=".85" stroke="#b9f6ff" stroke-width="2" stroke-linejoin="round"/>
+ <ellipse cx="34" cy="86" rx="10" ry="21" fill="#6a3fc9"/><ellipse cx="27" cy="86" rx="5" ry="15" fill="none" stroke="#a27cf2" stroke-width="4"/>
+ <ellipse cx="166" cy="86" rx="10" ry="21" fill="#6a3fc9"/><ellipse cx="173" cy="86" rx="5" ry="15" fill="none" stroke="#a27cf2" stroke-width="4"/>
+ <ellipse cx="100" cy="86" rx="66" ry="50" fill="#f6f3fb" stroke="#d6cdee" stroke-width="3"/>
+ <circle cx="62" cy="44" r="5" fill="#3b1f86"/><circle cx="138" cy="44" r="5" fill="#3b1f86"/>
+ <ellipse cx="100" cy="90" rx="47" ry="33" fill="#120e2b"/>
+ <ellipse cx="78" cy="68" rx="17" ry="3.5" fill="#fff" fill-opacity=".16"/>
+ <g class="eyes" fill="none" stroke="#4fe3f5" stroke-width="6" stroke-linecap="round">
+  <path d="M68 94 A12 12 0 0 1 92 94"/><path d="M108 94 A12 12 0 0 1 132 94"/>
+ </g>
+ <ellipse class="halo" cx="100" cy="22" rx="40" ry="9" fill="none" stroke="#9a6cf5" stroke-width="6"/>
+</g></svg>`;
+/* Bolhia em 3D (three.js), igual ao do app. Se o three.js não carregar, usa o desenho SVG. */
+function make3D(host){
+  const T=THREE,cv=document.createElement('canvas');host.appendChild(cv);
+      const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+      const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1.15,.1,50);cam.position.set(0,.2,8);cam.lookAt(0,.2,0);
+      scene.add(new T.AmbientLight(0xffffff,.75));
+      const sun=new T.DirectionalLight(0xffffff,.85);sun.position.set(2.5,4,6);scene.add(sun);
+      const rim=new T.DirectionalLight(0x7fe9ff,.5);rim.position.set(-4,1,-2);scene.add(rim);
+      const mat=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.35,...o});
+      const glass=c=>new T.MeshStandardMaterial({color:c,roughness:.12,metalness:.05,transparent:true,opacity:.88,emissive:c,emissiveIntensity:.18});
+      const ball=new T.SphereGeometry(1,32,24);
+      const part=(m,x,y,z,sx,sy,sz)=>{const o=new T.Mesh(ball,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);return o};
+      const white=0xf6f3fb,purple=0x6a3fc9,deep=0x3b1f86,cyan=0x4fe3f5,navy=0x120e2b;
+      const root=new T.Group();scene.add(root);
+  
+      root.add(part(new T.MeshPhysicalMaterial({color:white,roughness:.3,clearcoat:.6,clearcoatRoughness:.25}),0,0,0,1.3,1,1)); // corpo/cabeça
+      root.add(part(mat(navy,{roughness:.12,metalness:.3}),0,.02,.62,.92,.66,.45));                                          // visor
+      root.add(part(new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.14}),-.32,.4,1.02,.38,.07,.05));       // brilho
+      const eyeM=mat(cyan,{emissive:cyan,emissiveIntensity:.9});
+      const eyes=[-1,1].map(s=>{const e=new T.Mesh(new T.TorusGeometry(.2,.055,10,24,Math.PI),eyeM);e.position.set(s*.4,-.02,1.05);root.add(e);return e});
+      // fones roxos
+      [-1,1].forEach(s=>{
+        const cup=new T.Mesh(new T.CylinderGeometry(.4,.4,.34,28),mat(purple,{roughness:.3}));cup.rotation.z=Math.PI/2;cup.position.set(s*1.32,-.02,0);root.add(cup);
+        const ring=new T.Mesh(new T.TorusGeometry(.27,.05,10,28),mat(0xa27cf2,{emissive:0x6a3fc9,emissiveIntensity:.3}));ring.rotation.y=Math.PI/2;ring.position.set(s*1.5,-.02,0);root.add(ring);
+        root.add(part(mat(deep),s*1.0,.78,.15,.14,.14,.14));       // juntas
+        root.add(part(mat(deep),s*.72,-.82,.3,.14,.14,.14));
+      });
+      root.add(part(mat(deep),0,-.98,.25,.3,.1,.2));
+      // asinhas de cristal
+      const wingG=new T.ConeGeometry(.34,1.35,6);wingG.translate(0,.675,0);
+      const wings=[-1,1].map(s=>{const g=new T.Group();g.position.set(s*1.2,.62,-.1);g.userData.base=s*.62;g.rotation.z=g.userData.base;
+        const w=new T.Mesh(wingG,glass(cyan));w.scale.z=.3;g.add(w);root.add(g);return g});
+      // pezinhos de cristal
+      const footG=new T.ConeGeometry(.22,.85,6);footG.translate(0,.425,0);
+      [-1,1].forEach(s=>{const g=new T.Group();g.position.set(s*.72,-.88,.2);g.rotation.z=s*.38;
+        const f=new T.Mesh(footG,glass(cyan));f.rotation.x=Math.PI;f.scale.z=.8;g.add(f);root.add(g)});
+      // auréola roxa
+      const halo=new T.Mesh(new T.TorusGeometry(.78,.065,14,48),mat(0x9a6cf5,{emissive:0x7a4be0,emissiveIntensity:.55,roughness:.2}));
+      halo.rotation.x=Math.PI/2-.12;halo.position.y=1.78;root.add(halo);
+  
+      const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,calm=reduce?0:1;
+      let act=null,tx=0,ty=0;
+      const start=(k,d)=>{act={k,t0:performance.now(),d}};
+      addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();
+        tx=Math.max(-.5,Math.min(.5,(e.clientX-r.left-r.width/2)/innerWidth*1.4));
+        ty=Math.max(-.3,Math.min(.3,(e.clientY-r.top-r.height/2)/innerHeight*.8))});
+      new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(w&&h){R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}}).observe(host);
+      function frame(now){
+        const t=now/1000;let jump=0,flap=0,spin=0;
+        if(act){const p=(now-act.t0)/act.d;
+          if(p>=1)act=null;
+          else if(act.k==='cheer'){jump=Math.abs(Math.sin(p*Math.PI*2))*.4*(1-p)*calm;flap=Math.sin(p*Math.PI*10)*.35*calm;spin=p*Math.PI*2*calm}
+          else if(act.k==='wave'){flap=Math.sin(p*Math.PI*6)*.3*calm}}
+        root.position.y=Math.sin(t*1.8)*.08*calm+jump;
+        root.rotation.y+=(tx-root.rotation.y)*.1;root.rotation.x+=(ty*.6-root.rotation.x)*.1;
+        root.rotation.z=Math.sin(t*1.1)*.03*calm;
+        wings.forEach((g,i)=>{g.rotation.z=g.userData.base+(i?-1:1)*(flap+Math.sin(t*2.4)*.05*calm)});
+        halo.position.y=1.78+Math.sin(t*2.2+1)*.05*calm;halo.rotation.z=t*.5*calm+spin;
+        const blink=now%3800<130?.1:1;eyes.forEach(e=>e.scale.y=blink);
+        R.render(scene,cam);requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  return{cheer:()=>start('cheer',1000),wave:()=>start('wave',1400)};
+}
+const mascots=['heroBot','cardBot','passBot'].map(id=>{
+  const h=$(id);h.classList.add('b3d');
+  try{if(!window.THREE)throw 0;return make3D(h)}
+  catch(e){h.replaceChildren();h.innerHTML=BOLHIA_SVG;const sv=h.firstChild;
+    return{wave(){},cheer(){sv.classList.remove('cheer');void sv.getBoundingClientRect();sv.classList.add('cheer');setTimeout(()=>sv.classList.remove('cheer'),1100)}}}
+});
+function cheer(){mascots.forEach(m=>m.cheer())}
+let btm=0;
+function bolhiaSay(t,ms=5500){const b=$('mbubble');b.textContent=t;b.classList.remove('off');clearTimeout(btm);btm=setTimeout(()=>b.classList.add('off'),ms)}
+const TIPS=['Oi! Eu sou o Bolhia! Escolha uma palavra para a frase. 👋','Quanto maior a barra, mais o robô acha que a palavra vem a seguir.','Dica: troque de livro e veja os palpites mudarem! 📚'];
+let tipN=0;$('mascot').onclick=()=>{bolhiaSay(TIPS[tipN++%TIPS.length]);cheer()};
+setTimeout(()=>bolhiaSay(TIPS[0]),600);
+
+/* ---------- música de fundo (igual à outra atividade) ---------- */
+const bgm=$('bgm'),toggleAudio=$('toggleAudio');
+bgm.volume=0.35; // volume suave para atividade com alunos
+function atualizarBotao(){
+  const tocando=!bgm.paused;
+  toggleAudio.setAttribute('aria-pressed',String(tocando));
+  toggleAudio.textContent=tocando?'🔊 Som: ligado':'🔇 Som: desligado';
+}
+async function tocarMusica(){
+  try{await bgm.play()}catch(e){/* o navegador bloqueou o autoplay antes de um toque */}
+  atualizarBotao();
+}
+tocarMusica();
+function iniciarNoPrimeiroToque(){
+  if(bgm.paused)tocarMusica();
+  document.removeEventListener('pointerdown',iniciarNoPrimeiroToque);
+  document.removeEventListener('keydown',iniciarNoPrimeiroToque);
+}
+document.addEventListener('pointerdown',iniciarNoPrimeiroToque);
+document.addEventListener('keydown',iniciarNoPrimeiroToque);
+toggleAudio.addEventListener('click',ev=>{
+  ev.stopPropagation();
+  if(bgm.paused)tocarMusica();else{bgm.pause();atualizarBotao()}
+});
+bgm.addEventListener('play',atualizarBotao);
+bgm.addEventListener('pause',atualizarBotao);
+
+const BOOKS={
+  bichos:{nome:'🐶 Livro dos Bichos',frases:[
+    'o gato gosta de leite','o gato dorme no sofá','o gato corre atrás do rato','o gato gosta de dormir','o gato pula no sofá',
+    'o cachorro gosta de brincar','o cachorro corre no parque','o cachorro dorme no sofá','o cachorro gosta de osso','o cachorro pula no parque',
+    'o passarinho canta de manhã','o passarinho voa no céu']},
+  espaco:{nome:'🚀 Livro do Espaço',frases:[
+    'o foguete voa no espaço','o foguete voa para a lua','o foguete gira no espaço',
+    'o astronauta voa no foguete','o astronauta pula na lua','o astronauta gosta de estrelas','o astronauta dorme no foguete','o astronauta gosta de planetas',
+    'o planeta gira no espaço','o planeta brilha no céu','a lua brilha no céu','a estrela brilha no espaço']}
+};
+/* o "cérebro": conta quais palavras vêm depois de cada par de palavras */
+function build(frases){
+  const c2={},c1={};
+  const add=(m,k,w)=>{(m[k]??={})[w]=(m[k][w]||0)+1};
+  frases.forEach(f=>{
+    const t=['<s>',...f.split(' '),'.'];
+    for(let i=1;i<t.length;i++){add(c1,t[i-1],t[i]);if(i>1)add(c2,t[i-2]+' '+t[i-1],t[i])}
+  });
+  return{c1,c2};
+}
+Object.values(BOOKS).forEach(b=>b.m=build(b.frases));
+
+let book='bichos',words=['o'],manual=0,autoPresses=0,sentenceHadClick=false;
+const done={m1:false,m2:new Set(),m3:false};
+
+function predict(){
+  const m=BOOKS[book].m,t=['<s>',...words],last=t[t.length-1];
+  const d=(t.length>2&&m.c2[t[t.length-2]+' '+last])||m.c1[last]||{'.':1};
+  const total=Object.values(d).reduce((a,b)=>a+b,0);
+  return Object.entries(d).sort((a,b)=>b[1]-a[1]).map(([w,n])=>({w,p:n/total}));
+}
+const ended=()=>words[words.length-1]==='.'||words.length>=9;
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+
+function say(t){$('say').innerHTML=t}
+function render(){
+  const s=$('sentence');s.replaceChildren();
+  const shown=words.filter(w=>w!=='.');
+  shown.forEach((w,i)=>{const e=document.createElement('span');e.textContent=(i?w:cap(w));s.appendChild(e)});
+  if(ended()){const e=document.createElement('span');e.textContent='.';s.appendChild(e)}
+  else{const e=document.createElement('span');e.className='blank';e.textContent='?';s.appendChild(e)}
+  const o=$('opts');o.replaceChildren();
+  if(ended()){$('auto').disabled=true;return}
+  $('auto').disabled=false;
+  predict().slice(0,4).forEach(({w,p})=>{
+    const b=document.createElement('button');b.className='opt';
+    b.innerHTML=`<span></span><div class="bar"><i></i></div><span class="pct"></span>`;
+    b.children[0].textContent=w==='.'?'⏹️ fim':w;
+    b.children[1].firstChild.style.width=Math.round(p*100)+'%';
+    b.children[2].textContent=Math.round(p*100)+'%';
+    b.setAttribute('aria-label',`${w==='.'?'terminar a frase':w}, ${Math.round(p*100)} por cento`);
+    b.onclick=()=>pick(w,true);o.appendChild(b);
+  });
+}
+function missions(){
+  const set=(id,ok)=>{const li=$(id);li.classList.toggle('done',ok);li.querySelector('.chk').textContent=ok?'✅':'⬜'};
+  done.m3=autoPresses>=3;
+  const was=[...document.querySelectorAll('.missions li.done')].length,wasPass=!$('pass').hidden;
+  set('m1',done.m1);set('m2',done.m2.size>=2);set('m3',done.m3);
+  const now=[...document.querySelectorAll('.missions li.done')].length;
+  $('pass').hidden=!(done.m1&&done.m2.size>=2&&done.m3);
+  if(now>was){cheer();bolhiaSay($('pass').hidden?'Missão cumprida! Muito bem! ⭐':'Você conseguiu! Seu terceiro passe está liberado! 🎉',6500)}
+}
+function pick(w,byHand){
+  if(ended())return;
+  if(byHand)sentenceHadClick=true;
+  words.push(w);
+  if(words.length>=9&&w!=='.')words.push('.');
+  render();
+  if(ended()){
+    if(sentenceHadClick)done.m1=true;
+    done.m2.add(book);
+    say(`Frase pronta! O robô escreveu <b>uma palavra de cada vez</b>, sempre adivinhando a próxima. ${done.m2.size<2?'Agora troque de livro!':''}`);
+  }else{
+    say(`Escolhi <b>"${w}"</b>. E agora, qual palavra vem depois? Quanto maior a barra, mais o robô acha provável.`);
+  }
+  missions();
+}
+function sample(){
+  let r=Math.random();const p=predict();
+  for(const x of p){if((r-=x.p)<=0)return x.w}
+  return p[0].w;
+}
+$('auto').onclick=()=>{if(ended())return;autoPresses++;const w=sample();pick(w,false);
+  if(!ended())say(`O robô sorteou <b>"${w}"</b>. Palavras com barras grandes saem mais, mas as outras também podem sair!`);missions()};
+function restart(){words=['o'];sentenceHadClick=false;render();}
+$('again').onclick=()=>{restart();say('Vamos de novo! Escolha a próxima palavra depois de <b>"O"</b>.')};
+
+function setBook(k,announce){
+  book=k;
+  [...$('books').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  $('peek').replaceChildren(...BOOKS[k].frases.map(f=>{const li=document.createElement('li');li.textContent=cap(f)+'.';return li}));
+  restart();
+  say(announce?`Agora o robô leu <b>outro livro</b>. Veja como os palpites mudaram!`:'Oi! Eu li um livro. Escolha a próxima palavra depois de <b>"O"</b>.');
+}
+Object.entries(BOOKS).forEach(([k,b])=>{
+  const e=document.createElement('button');e.textContent=b.nome;e.dataset.k=k;
+  e.onclick=()=>{if(k!==book)setBook(k,true)};$('books').appendChild(e);
+});
+setBook('bichos',false);missions();
+})();
+</script>
+</body>
+</html>
