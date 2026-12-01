@@ -4,20 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robô das Palavras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f5ff;--card:#fff;--ink:#17214a;--soft:#5b6490;--line:#dfe2f7;--accent:#5b6cf0;--sun:#ffcc33;--ok:#1f9d6b;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#101536;--card:#1a2152;--ink:#f1f3ff;--soft:#aab2e6;--line:#303a7a;--accent:#8c98ff;--ok:#4fd9a0;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:16px}
-h1{font-size:28px;margin:8px 0 4px}
+:root{--bg:#0d1030;--card:#171c4a;--card2:#10143a;--ink:#f1f3ff;--soft:#aab2e6;--line:#3a4392;--accent:#6b7bff;--sun:#ffcc33;--ok:#3ddc97;--no:#ff6b6b;--shade:#05071d;--px:'Press Start 2P','Courier New',monospace;color-scheme:dark}
+*{box-sizing:border-box;border-radius:0}
+body{margin:0;background:var(--bg) linear-gradient(rgba(255,255,255,.03) 50%,transparent 50%) 0 0/100% 4px;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:14px 16px 50px}
+h1,h2,h3{font-family:var(--px);font-weight:400;line-height:1.45;text-transform:uppercase;margin:0 0 10px;overflow-wrap:anywhere}
+h1{font-size:clamp(1rem,3.6vw,1.5rem);color:var(--sun);text-shadow:3px 3px 0 var(--shade)}
+h2{font-size:.85rem}
+h3{font-size:.62rem}
+p{margin:0 0 8px}
 .topbar{display:flex;justify-content:flex-end}
-.topbar button{min-height:40px;padding:6px 14px;font-size:16px}
 .hero{display:flex;align-items:center;gap:14px}
-.hero .mascot{position:relative;flex:none;width:150px;background:none;border:0;padding:0;min-height:0;cursor:pointer}
+.hero .mascot{position:relative;flex:none;width:140px;background:none;border:0;padding:0;min-height:0;cursor:pointer;box-shadow:none}
+.hero .mascot:active{transform:none;box-shadow:none}
 .mslot{min-height:58px;margin-top:6px}
-.mbubble{position:relative;display:inline-block;max-width:100%;background:#fff;color:#17214a;border:2px solid var(--sun);border-radius:14px;padding:8px 12px;font-weight:800;font-size:16px;line-height:1.35;margin-left:30px;transition:opacity .3s}
-.mbubble::before{content:"";position:absolute;left:24px;top:-9px;border:7px solid transparent;border-top:0;border-bottom-color:var(--sun)}
+.mbubble{position:relative;display:inline-block;max-width:100%;background:#fff;color:#17214a;border:3px solid var(--sun);padding:8px 12px;font-weight:800;font-size:15px;line-height:1.35;margin-left:28px;box-shadow:4px 4px 0 var(--shade);transition:opacity .3s}
+.mbubble::before{content:"";position:absolute;left:22px;top:-12px;border:8px solid transparent;border-top:0;border-bottom-color:var(--sun)}
 .mbubble.off{opacity:0}
 .bolhia{display:block;width:100%;height:auto;overflow:visible}
 .bolhia .float{animation:b-float 3s ease-in-out infinite}
@@ -35,43 +40,99 @@ h1{font-size:28px;margin:8px 0 4px}
 @keyframes b-halo{50%{transform:translateY(-3px)}}
 @keyframes b-jump{30%{transform:translateY(-20px) rotate(-6deg)}60%{transform:translateY(-8px) rotate(6deg)}}
 .b3d{display:block;aspect-ratio:1.15}.b3d canvas{width:100%;height:100%;display:block}
-.small-bot{flex:none;width:90px}
+.small-bot{flex:none;width:86px}
 .pass .b3d{width:150px;margin:0 auto}
-@media(max-width:560px){.hero{flex-direction:column;text-align:center;gap:6px}.hero .mascot{width:130px}}
-h2{font-size:20px;margin:0 0 8px}
-p{margin:0 0 8px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:14px 0}
-button{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 16px;cursor:pointer;min-height:48px}
-button:hover{border-color:var(--accent)}
-button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.missions{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.missions li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--bg);border:2px solid transparent}
-.missions li.done{border-color:var(--ok)}
-.missions .chk{font-size:24px;width:32px;text-align:center}
-.books{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.books button{flex:1 1 150px}
-.robot{display:flex;gap:12px;align-items:center}
-.bot{font-size:48px;line-height:1}
-.bubble{background:var(--bg);border-radius:16px;padding:10px 14px;flex:1}
-.sentence{font-size:30px;font-weight:800;min-height:56px;margin:12px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.sentence span{background:var(--sun);color:#17214a;padding:2px 12px;border-radius:12px;animation:pop .25s}
-.sentence .blank{background:transparent;color:var(--soft);border:3px dashed var(--line)}
+@media(max-width:560px){.hero{flex-direction:column;text-align:center;gap:6px}.hero .mascot{width:120px}}
+
+/* botões de fliperama */
+button{font:400 10px/1.5 var(--px);text-transform:uppercase;color:var(--ink);background:var(--card);border:3px solid var(--ink);padding:11px 13px;cursor:pointer;min-height:46px;box-shadow:0 4px 0 var(--shade);transition:transform .08s}
+button:hover:not(:disabled){background:#232a66}
+button:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.book:focus-visible,.slot:focus-visible{outline:3px dashed var(--sun);outline-offset:3px}
+button.primary{background:var(--sun);color:#17214a;border-color:#fff}
+button.primary:hover:not(:disabled){background:#ffe27a}
+button[aria-pressed=true]{background:var(--accent);border-color:#fff}
+.topbar button{min-height:38px;padding:8px 10px;font-size:9px}
+
+.card{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--shade);padding:16px;margin:18px 0}
+.card>h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--sun)}
+.lvl{font:400 9px var(--px);background:var(--sun);color:#17214a;padding:4px 7px}
+.hint{color:var(--soft);font-size:15px}
+
+.missions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.missions li{display:flex;gap:8px;align-items:flex-start;padding:10px;background:var(--card2);border:3px solid var(--line);font-size:14.5px;line-height:1.35}
+.missions li.done{border-color:var(--ok);background:#0f2a2a}
+.missions .chk{font-size:22px;line-height:1}
+.xp{height:16px;border:3px solid var(--ink);background:var(--card2);margin-top:12px}
+.xp i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--ok) 0 10px,#2bb87a 10px 12px);transition:width .5s steps(8)}
+
+/* biblioteca e estante */
+.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;padding:10px;background:var(--card2);border:3px dashed var(--line);min-height:100px}
+.library.over{border-color:var(--sun);background:#1b1f55}
+.book{--bc:#6b7bff;position:relative;display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;padding:10px 6px 8px;background:var(--card);border:3px solid var(--ink);border-left:12px solid var(--bc);box-shadow:4px 4px 0 var(--shade);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .12s}
+.book:hover{transform:translate(-2px,-3px) rotate(-1.5deg);box-shadow:6px 7px 0 var(--shade)}
+.book .ic{font-size:34px;line-height:1.1}
+.book b{font:400 9px/1.35 var(--px);text-transform:uppercase}
+.book small{color:var(--soft);font-size:12.5px;line-height:1.2}
+.book.used{opacity:.35;filter:grayscale(.7)}
+.book.lifted{opacity:.25}
+.book.ghost{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-60%) rotate(-6deg) scale(1.08);opacity:.95;width:120px;box-shadow:8px 10px 0 #0006}
+body.dragging,body.dragging *{cursor:grabbing!important}
+.shelfwrap{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 12px 16px;background:#2a1f55;border:3px solid var(--ink);border-bottom-width:12px;border-bottom-color:#8a5a2b;position:relative}
+.shelf.over{background:#3a2a73}
+.slot{min-height:122px;display:grid;place-items:center;border:3px dashed #7d6cc4;background:#1c1546;color:#9d90d8;font:400 8.5px/1.6 var(--px);text-align:center;padding:6px;text-transform:uppercase}
+.slot.over{border-color:var(--sun);background:#34286c;color:var(--sun)}
+.slot .book{width:100%;height:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.status{font:400 9px/1.6 var(--px);padding:7px 9px;border:3px solid var(--line);text-transform:uppercase}
+.status.ok{border-color:var(--ok);color:var(--ok)}
+.status.stale{border-color:var(--sun);color:var(--sun);animation:blink 1s steps(2) infinite}
+.status.empty{color:var(--soft)}
+@keyframes blink{50%{opacity:.55}}
+.prog{height:18px;border:3px solid var(--ink);background:var(--card2);margin-top:12px;display:none}
+.prog.on{display:block}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--accent) 0 10px,#8c98ff 10px 12px)}
+.comp{display:flex;height:22px;border:3px solid var(--ink);margin-top:10px;background:var(--card2)}
+.comp i{display:block;height:100%;min-width:4px;transition:flex .4s}
+.comp-l{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:14px;color:var(--soft)}
+details{margin-top:12px;color:var(--soft)}
+summary{cursor:pointer;font:400 9px var(--px);text-transform:uppercase;color:var(--ink)}
+details ul{margin:8px 0 0;padding-left:22px;max-height:170px;overflow:auto;font-size:14.5px}
+
+/* pergunta e robô */
+.prompts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.prompts button{flex:1 1 170px;text-align:left;font-size:9px}
+.robot{display:flex;gap:12px;align-items:center;margin-top:10px}
+.bubble{background:var(--card2);border:3px solid var(--line);padding:10px 14px;flex:1;font-size:16px}
+.sentence{font-size:26px;font-weight:800;min-height:56px;margin:14px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sentence span{background:var(--sun);color:#17214a;padding:2px 12px;border:3px solid #fff;box-shadow:3px 3px 0 var(--shade);animation:pop .25s}
+.sentence .blank{background:transparent;color:var(--soft);border:3px dashed var(--line);box-shadow:none}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .opts{display:grid;gap:8px}
-.opt{display:grid;grid-template-columns:110px 1fr 48px;gap:10px;align-items:center;text-align:left;padding:6px 12px}
-.opt .bar{height:16px;background:var(--bg);border-radius:99px;overflow:hidden}
-.opt .bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.opt{display:grid;grid-template-columns:120px 1fr 46px;gap:10px;align-items:center;text-align:left;padding:6px 12px;font-family:system-ui,sans-serif;font-size:16px;font-weight:800;text-transform:none}
+.opt .bar{height:16px;background:var(--card2);border:2px solid var(--line)}
+.opt .bar i{display:block;height:100%;background:var(--accent);transition:width .4s steps(8)}
 .opt .pct{text-align:right;color:var(--soft)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-details{margin-top:10px;color:var(--soft)}
-summary{cursor:pointer;font-weight:700}
-details ul{margin:8px 0 0;padding-left:22px}
+
+/* arena das LLMs */
+.arena{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:12px}
+.llm{--lc:#6b7bff;background:var(--card2);border:3px solid var(--lc);box-shadow:5px 5px 0 var(--shade);padding:12px;display:flex;flex-direction:column;gap:6px;min-height:200px}
+.llm .face{font-size:44px;line-height:1;text-align:center}
+.llm h3{color:var(--lc);text-align:center;margin:0}
+.llm small{color:var(--soft);text-align:center;font-size:13px}
+.llm .ans{flex:1;background:#fff;color:#17214a;border:3px solid var(--lc);padding:8px 10px;font-weight:800;font-size:16px;line-height:1.35;position:relative;min-height:70px}
+.llm .ans.empty{background:var(--card);color:var(--soft);font-weight:600}
+.llm.think .face{animation:bob .5s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.insight{margin-top:12px;padding:10px 12px;border:3px solid var(--sun);background:#2a2550;font-weight:700}
+
 .pass{text-align:center;border-color:var(--sun);background:linear-gradient(135deg,var(--card),#ffcc3333)}
 .pass .big{font-size:56px}
 .think li{margin-bottom:6px}
-@media(max-width:480px){body{font-size:17px}.sentence{font-size:24px}.opt{grid-template-columns:88px 1fr 42px}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
+@media(max-width:560px){.shelf{grid-template-columns:1fr 1fr 1fr;gap:6px}.slot{min-height:104px;font-size:7px}.book b{font-size:8px}.opt{grid-template-columns:96px 1fr 42px}.sentence{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -83,30 +144,46 @@ details ul{margin:8px 0 0;padding-left:22px}
   <button type="button" class="mascot" id="mascot" aria-label="Conversar com Bolhia"><span id="heroBot"></span></button>
   <div>
     <h1>Robô das Palavras</h1>
-    <p>Com o Bolhia! Os chats de IA, como o Claude, são <b>LLMs</b>. Eles escrevem <b>adivinhando a próxima palavra</b>, uma de cada vez. Vem testar!</p>
+    <p>Com o Bolhia! Uma <b>LLM</b> escreve <b>adivinhando a próxima palavra</b>, e só conhece o que <b>leu no treino</b>. Monte a biblioteca do robô e veja as respostas mudarem!</p>
   </div>
 </div>
 <div class="mslot"><div class="mbubble" id="mbubble" aria-live="polite"></div></div>
 
 <section class="card" aria-label="Missões">
-  <h2>Suas missões</h2>
+  <h2>🎯 Suas missões</h2>
   <ul class="missions">
-    <li id="m1"><span class="chk">⬜</span><span><b>1.</b> Monte uma frase escolhendo as palavras.</span></li>
-    <li id="m2"><span class="chk">⬜</span><span><b>2.</b> Termine uma frase em <b>cada livro</b> e veja o que muda.</span></li>
+    <li id="m1"><span class="chk">⬜</span><span><b>1.</b> Treine o robô com <b>2 livros</b> de países diferentes.</span></li>
+    <li id="m2"><span class="chk">⬜</span><span><b>2.</b> Monte uma frase escolhendo as palavras.</span></li>
     <li id="m3"><span class="chk">⬜</span><span><b>3.</b> Aperte <b>🎲 Robô escolhe</b> 3 vezes.</span></li>
+    <li id="m4"><span class="chk">⬜</span><span><b>4.</b> Compare as <b>3 LLMs</b> em 2 perguntas diferentes.</span></li>
   </ul>
+  <div class="xp" aria-hidden="true"><i id="xp"></i></div>
 </section>
 
-<section class="card" aria-label="Robô">
-  <h2>📚 Qual livro o robô leu?</h2>
-  <div class="books" id="books"></div>
-  <details><summary>Espiar o livro</summary><ul id="peek"></ul></details>
+<section class="card" aria-label="Biblioteca">
+  <h2><span class="lvl">FASE 1</span> 📚 Biblioteca do robô</h2>
+  <p class="hint"><b>Arraste</b> livros para a estante (ou toque neles) e aperte <b>Treinar</b>. O que o robô lê vira a <b>memória</b> dele.</p>
+  <div class="library" id="library" aria-label="Livros da biblioteca"></div>
+  <div class="shelfwrap">
+    <div class="shelf" id="shelf" aria-label="Estante do robô, 3 lugares"></div>
+  </div>
+  <div class="prog" id="prog"><i id="progbar"></i></div>
+  <div class="row">
+    <button type="button" class="primary" id="train">📖 Treinar o robô</button>
+    <button type="button" id="clear">🧹 Esvaziar estante</button>
+    <span class="status empty" id="status">Memória vazia</span>
+  </div>
+  <div class="comp" id="comp" hidden></div><div class="comp-l" id="compl"></div>
+  <details><summary>Espiar a memória do robô</summary><ul id="peek"></ul></details>
+</section>
 
-  <div class="robot" style="margin-top:14px">
+<section class="card" aria-label="Meu robô">
+  <h2><span class="lvl">FASE 2</span> 🤖 Faça uma pergunta</h2>
+  <div class="prompts" id="prompts" role="group" aria-label="Escolha a pergunta"></div>
+  <div class="robot">
     <div class="small-bot" id="cardBot" aria-hidden="true"></div>
     <div class="bubble" id="say" aria-live="polite"></div>
   </div>
-
   <div class="sentence" id="sentence" aria-live="polite"></div>
   <div class="opts" id="opts"></div>
   <div class="row">
@@ -115,21 +192,30 @@ details ul{margin:8px 0 0;padding-left:22px}
   </div>
 </section>
 
+<section class="card" aria-label="Arena das LLMs">
+  <h2><span class="lvl">FASE 3</span> 🌍 Arena das 3 LLMs</h2>
+  <p class="hint">Mesma pergunta, três robôs que leram <b>livros de países diferentes</b>. Cada um responde com o que mais viu no treino.</p>
+  <div class="row" style="margin-top:0"><button type="button" class="primary" id="cmp">🌍 Perguntar aos robôs</button><span class="hint" id="cmpq"></span></div>
+  <div class="arena" id="arena"></div>
+  <div class="insight" id="insight" hidden></div>
+</section>
+
 <section class="card pass" id="pass" hidden>
   <div id="passBot" aria-hidden="true"></div>
-  <h2>Seu terceiro passe está liberado!</h2>
-  <p>Você mostrou que sabe como um LLM escreve.</p>
+  <h2 style="justify-content:center">Seu terceiro passe está liberado!</h2>
+  <p>Você mostrou que sabe como a memória e o treino de uma LLM mudam as respostas.</p>
 </section>
 
 <section class="card think">
   <h2>💡 Para pensar</h2>
   <ul>
-    <li>O robô <b>não entende</b> a frase como você. Ele só vê quais palavras costumam vir depois.</li>
-    <li>Com outro livro, os palpites mudam. Os LLMs aprendem com <b>muitos</b> textos.</li>
-    <li>Ele pode errar e inventar coisas. Sempre confira com um adulto ou um livro!</li>
+    <li>O robô <b>não entende</b> a frase como você. Ele só repete o que costuma vir depois nos textos que <b>leu</b>.</li>
+    <li>Trocou os livros? Trocou a <b>memória</b>, e as respostas mudam. Uma LLM treinada na China, nos EUA ou no Brasil pode responder de jeitos bem diferentes.</li>
+    <li>As LLMs de verdade leem <b>milhões</b> de textos, mas ainda refletem o que aparece mais neles. Ela pode errar ou ter viés: confira com um adulto ou um livro!</li>
   </ul>
 </section>
 </main>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -227,7 +313,8 @@ const mascots=['heroBot','cardBot','passBot'].map(id=>{
 function cheer(){mascots.forEach(m=>m.cheer())}
 let btm=0;
 function bolhiaSay(t,ms=5500){const b=$('mbubble');b.textContent=t;b.classList.remove('off');clearTimeout(btm);btm=setTimeout(()=>b.classList.add('off'),ms)}
-const TIPS=['Oi! Eu sou o Bolhia! Escolha uma palavra para a frase. 👋','Quanto maior a barra, mais o robô acha que a palavra vem a seguir.','Dica: troque de livro e veja os palpites mudarem! 📚'];
+
+const TIPS=['Oi! Eu sou o Bolhia! Arraste livros para a estante do robô. 📚','O robô só sabe o que leu. Troque os livros e veja a memória mudar!','Dica: depois de mexer na estante, aperte Treinar de novo! 📖'];
 let tipN=0;$('mascot').onclick=()=>{bolhiaSay(TIPS[tipN++%TIPS.length]);cheer()};
 setTimeout(()=>bolhiaSay(TIPS[0]),600);
 
@@ -258,106 +345,230 @@ toggleAudio.addEventListener('click',ev=>{
 bgm.addEventListener('play',atualizarBotao);
 bgm.addEventListener('pause',atualizarBotao);
 
-const BOOKS={
-  bichos:{nome:'🐶 Livro dos Bichos',frases:[
-    'o gato gosta de leite','o gato dorme no sofá','o gato corre atrás do rato','o gato gosta de dormir','o gato pula no sofá',
-    'o cachorro gosta de brincar','o cachorro corre no parque','o cachorro dorme no sofá','o cachorro gosta de osso','o cachorro pula no parque',
-    'o passarinho canta de manhã','o passarinho voa no céu']},
-  espaco:{nome:'🚀 Livro do Espaço',frases:[
-    'o foguete voa no espaço','o foguete voa para a lua','o foguete gira no espaço',
-    'o astronauta voa no foguete','o astronauta pula na lua','o astronauta gosta de estrelas','o astronauta dorme no foguete','o astronauta gosta de planetas',
-    'o planeta gira no espaço','o planeta brilha no céu','a lua brilha no céu','a estrela brilha no espaço']}
-};
+
+/* ---------- efeitos leves: confete com emojis em cache ---------- */
+const FX=(()=>{
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,cv=$('fx'),g=cv.getContext('2d');
+  let bits=[],run=false,ac=null;const sprites=new Map();
+  const sprite=t=>{let c=sprites.get(t);if(!c){c=document.createElement('canvas');c.width=c.height=72;const x=c.getContext('2d');x.font='56px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t,36,40);sprites.set(t,c)}return c};
+  function loop(){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);let w=0;
+    for(const b of bits){b.vy+=.28;b.x+=b.vx;b.y+=b.vy;b.vx*=.98;b.a+=b.va;if(--b.l<=0)continue;bits[w++]=b;
+      const co=Math.cos(b.a),si=Math.sin(b.a);g.setTransform(co,si,-si,co,b.x,b.y);g.globalAlpha=Math.min(1,b.l/18);g.drawImage(sprite(b.t),-b.s/2,-b.s/2,b.s,b.s)}
+    bits.length=w;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;
+    if(w)requestAnimationFrame(loop);else{run=false;g.clearRect(0,0,cv.width,cv.height)}}
+  function burst(el,emojis,n=22){if(calm||!el)return;const r=el.getBoundingClientRect();if(!r.width&&!r.height)return;
+    if(cv.width!==innerWidth||cv.height!==innerHeight){cv.width=innerWidth;cv.height=innerHeight}
+    for(let i=0;i<Math.min(n,40);i++){const a=Math.random()*7,v=2+Math.random()*7;
+      bits.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,a:Math.random()*6,va:(Math.random()-.5)*.35,s:22+Math.random()*16,t:emojis[i%emojis.length],l:40+Math.random()*22})}
+    if(bits.length>120)bits.splice(0,bits.length-120);if(!run){run=true;requestAnimationFrame(loop)}}
+  // sons curtinhos feitos na hora
+  function tone(f,d,delay=0,type='triangle',vol=.1,slide){const t=ac.currentTime+delay,o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+d)}
+  const S={pick:()=>tone(520,.1,0,'triangle',.1,880),drop:()=>tone(620,.12,0,'sine',.12,280),no:()=>tone(200,.18,0,'sawtooth',.05,140),read:()=>tone(330+Math.random()*200,.07,0,'square',.04),
+    win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.16,i*.09)),pop:()=>tone(320,.1,0,'sine',.15,760)};
+  const sfx=n=>{if(muted)return;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();S[n]()}catch(e){}};
+  return{burst,sfx};
+})();
+
+/* ---------- dados: os livros ---------- */
+const BOOKS=[
+ {id:'brasil',ic:'🦜',nome:'Brasil',sub:'samba e feijoada',cor:'#2fbf71',frases:[
+  'no almoço eu como arroz com feijão','no almoço eu como arroz com feijão','no almoço eu como feijoada','no almoço eu como pão de queijo',
+  'no recreio eu jogo futebol','no recreio eu jogo futebol','no recreio eu jogo futebol','no recreio eu jogo queimada',
+  'a grande festa é carnaval','a grande festa é carnaval','a grande festa é festa junina','a grande festa é festa junina',
+  'na banda eu toco pandeiro','na banda eu toco pandeiro','na banda eu toco tamborim','na banda eu toco violão']},
+ {id:'eua',ic:'🗽',nome:'EUA',sub:'hambúrguer e basquete',cor:'#4a7dff',frases:[
+  'no almoço eu como hambúrguer com batata frita','no almoço eu como hambúrguer com batata frita','no almoço eu como hambúrguer','no almoço eu como cachorro quente',
+  'no recreio eu jogo basquete','no recreio eu jogo basquete','no recreio eu jogo beisebol','no recreio eu jogo futebol americano',
+  'a grande festa é ação de graças','a grande festa é ação de graças','a grande festa é halloween','a grande festa é natal',
+  'na banda eu toco guitarra','na banda eu toco guitarra','na banda eu toco guitarra','na banda eu toco bateria']},
+ {id:'china',ic:'🐼',nome:'China',sub:'dragões e chá',cor:'#ff5252',frases:[
+  'no almoço eu como macarrão com legumes','no almoço eu como macarrão com legumes','no almoço eu como bolinhos no vapor','no almoço eu como arroz com chá',
+  'no recreio eu jogo pingue-pongue','no recreio eu jogo pingue-pongue','no recreio eu jogo pingue-pongue','no recreio eu jogo badminton',
+  'a grande festa é ano novo chinês','a grande festa é ano novo chinês','a grande festa é ano novo chinês','a grande festa é festival da lua',
+  'na banda eu toco erhu','na banda eu toco erhu','na banda eu toco guzheng','na banda eu toco flauta']},
+ {id:'japao',ic:'🌸',nome:'Japão',sub:'sushi e cerejeiras',cor:'#ff7ab8',frases:[
+  'no almoço eu como sushi','no almoço eu como sushi','no almoço eu como lámen','no almoço eu como onigiri',
+  'no recreio eu jogo beisebol','no recreio eu jogo beisebol','no recreio eu jogo judô','no recreio eu jogo sumô',
+  'a grande festa é festival das flores','a grande festa é festival das flores','a grande festa é tanabata','a grande festa é ano novo japonês',
+  'na banda eu toco taiko','na banda eu toco taiko','na banda eu toco shamisen','na banda eu toco koto']},
+ {id:'mexico',ic:'🌮',nome:'México',sub:'tacos e mariachi',cor:'#ffa02e',frases:[
+  'no almoço eu como tacos','no almoço eu como tacos','no almoço eu como pozole','no almoço eu como quesadilla',
+  'no recreio eu jogo futebol','no recreio eu jogo futebol','no recreio eu jogo luta livre','no recreio eu jogo beisebol',
+  'a grande festa é dia dos mortos','a grande festa é dia dos mortos','a grande festa é dia dos mortos','a grande festa é posadas',
+  'na banda eu toco trompete','na banda eu toco trompete','na banda eu toco violino','na banda eu toco guitarrón']},
+ {id:'india',ic:'🐘',nome:'Índia',sub:'curry e críquete',cor:'#b86bff',frases:[
+  'no almoço eu como curry com arroz','no almoço eu como curry com arroz','no almoço eu como pão naan','no almoço eu como samosa',
+  'no recreio eu jogo críquete','no recreio eu jogo críquete','no recreio eu jogo críquete','no recreio eu jogo kabaddi',
+  'a grande festa é diwali','a grande festa é diwali','a grande festa é diwali','a grande festa é holi',
+  'na banda eu toco sitar','na banda eu toco sitar','na banda eu toco tabla','na banda eu toco flauta']}
+];
+const BYID=Object.fromEntries(BOOKS.map(b=>[b.id,b]));
+const PROMPTS=[
+ {id:'comida',ic:'🍽️',q:'O que eu como no almoço?',w:['no','almoço','eu','como']},
+ {id:'esporte',ic:'⚽',q:'Que esporte eu jogo no recreio?',w:['no','recreio','eu','jogo']},
+ {id:'festa',ic:'🎉',q:'Qual é a grande festa do ano?',w:['a','grande','festa','é']},
+ {id:'banda',ic:'🎵',q:'O que eu toco na banda?',w:['na','banda','eu','toco']}];
+const LLMS=[{k:'brasil',nome:'LLM brasileira',ic:'🦜'},{k:'eua',nome:'LLM americana',ic:'🗽'},{k:'china',nome:'LLM chinesa',ic:'🐼'}];
+
 /* o "cérebro": conta quais palavras vêm depois de cada par de palavras */
 function build(frases){
   const c2={},c1={};
   const add=(m,k,w)=>{(m[k]??={})[w]=(m[k][w]||0)+1};
-  frases.forEach(f=>{
-    const t=['<s>',...f.split(' '),'.'];
-    for(let i=1;i<t.length;i++){add(c1,t[i-1],t[i]);if(i>1)add(c2,t[i-2]+' '+t[i-1],t[i])}
-  });
+  frases.forEach(f=>{const t=['<s>',...f.split(' '),'.'];
+    for(let i=1;i<t.length;i++){add(c1,t[i-1],t[i]);if(i>1)add(c2,t[i-2]+' '+t[i-1],t[i])}});
   return{c1,c2};
 }
-Object.values(BOOKS).forEach(b=>b.m=build(b.frases));
-
-let book='bichos',words=['o'],manual=0,autoPresses=0,sentenceHadClick=false;
-const done={m1:false,m2:new Set(),m3:false};
-
-function predict(){
-  const m=BOOKS[book].m,t=['<s>',...words],last=t[t.length-1];
-  const d=(t.length>2&&m.c2[t[t.length-2]+' '+last])||m.c1[last]||{'.':1};
+function predict(model,words){
+  const t=['<s>',...words],last=t[t.length-1];
+  const d=(t.length>2&&model.c2[t[t.length-2]+' '+last])||model.c1[last]||{'.':1};
   const total=Object.values(d).reduce((a,b)=>a+b,0);
   return Object.entries(d).sort((a,b)=>b[1]-a[1]).map(([w,n])=>({w,p:n/total}));
 }
-const ended=()=>words[words.length-1]==='.'||words.length>=9;
+function greedy(model,start){const w=[...start];while(w[w.length-1]!=='.'&&w.length<start.length+8)w.push(predict(model,w)[0].w);return w.filter(x=>x!=='.')}
 const cap=s=>s[0].toUpperCase()+s.slice(1);
+const sentenceOf=w=>cap(w.join(' '))+'.';
+const MODELS=Object.fromEntries(LLMS.map(l=>[l.k,build(BYID[l.k].frases)]));
 
-function say(t){$('say').innerHTML=t}
-function render(){
-  const s=$('sentence');s.replaceChildren();
-  const shown=words.filter(w=>w!=='.');
-  shown.forEach((w,i)=>{const e=document.createElement('span');e.textContent=(i?w:cap(w));s.appendChild(e)});
-  if(ended()){const e=document.createElement('span');e.textContent='.';s.appendChild(e)}
-  else{const e=document.createElement('span');e.className='blank';e.textContent='?';s.appendChild(e)}
-  const o=$('opts');o.replaceChildren();
-  if(ended()){$('auto').disabled=true;return}
-  $('auto').disabled=false;
-  predict().slice(0,4).forEach(({w,p})=>{
-    const b=document.createElement('button');b.className='opt';
-    b.innerHTML=`<span></span><div class="bar"><i></i></div><span class="pct"></span>`;
-    b.children[0].textContent=w==='.'?'⏹️ fim':w;
-    b.children[1].firstChild.style.width=Math.round(p*100)+'%';
-    b.children[2].textContent=Math.round(p*100)+'%';
-    b.setAttribute('aria-label',`${w==='.'?'terminar a frase':w}, ${Math.round(p*100)} por cento`);
-    b.onclick=()=>pick(w,true);o.appendChild(b);
-  });
-}
+/* ---------- estado ---------- */
+let shelf=[null,null,null],trained=null,prompt=PROMPTS[0],words=[...prompt.w],handClick=false,autoPresses=0,training=false,cmpToken=0;
+const done={m1:false,m2:false,m3:false,m4:false},compared=new Set();
+let muted=false;
+toggleAudio.addEventListener('click',()=>{muted=!muted});
+
+/* ---------- missões ---------- */
 function missions(){
   const set=(id,ok)=>{const li=$(id);li.classList.toggle('done',ok);li.querySelector('.chk').textContent=ok?'✅':'⬜'};
-  done.m3=autoPresses>=3;
-  const was=[...document.querySelectorAll('.missions li.done')].length,wasPass=!$('pass').hidden;
-  set('m1',done.m1);set('m2',done.m2.size>=2);set('m3',done.m3);
-  const now=[...document.querySelectorAll('.missions li.done')].length;
-  $('pass').hidden=!(done.m1&&done.m2.size>=2&&done.m3);
-  if(now>was){cheer();bolhiaSay($('pass').hidden?'Missão cumprida! Muito bem! ⭐':'Você conseguiu! Seu terceiro passe está liberado! 🎉',6500)}
+  done.m3=autoPresses>=3;done.m4=compared.size>=2;
+  const was=document.querySelectorAll('.missions li.done').length;
+  ['m1','m2','m3','m4'].forEach(k=>set(k,done[k]));
+  const now=document.querySelectorAll('.missions li.done').length,all=now===4;
+  $('xp').style.width=now*25+'%';$('pass').hidden=!all;
+  if(now>was){cheer();FX.sfx('win');FX.burst($('xp'),['⭐','✨','🎉']);bolhiaSay(all?'Você conseguiu! Seu terceiro passe está liberado! 🎉':'Missão cumprida! Muito bem! ⭐',6500)}
 }
-function pick(w,byHand){
-  if(ended())return;
-  if(byHand)sentenceHadClick=true;
-  words.push(w);
-  if(words.length>=9&&w!=='.')words.push('.');
-  render();
-  if(ended()){
-    if(sentenceHadClick)done.m1=true;
-    done.m2.add(book);
-    say(`Frase pronta! O robô escreveu <b>uma palavra de cada vez</b>, sempre adivinhando a próxima. ${done.m2.size<2?'Agora troque de livro!':''}`);
-  }else{
-    say(`Escolhi <b>"${w}"</b>. E agora, qual palavra vem depois? Quanto maior a barra, mais o robô acha provável.`);
-  }
+
+/* ---------- biblioteca, estante e arrastar ---------- */
+const lib=$('library'),shelfEl=$('shelf');
+const bookEl=(b,fromShelf)=>{const e=document.createElement('div');e.className='book';e.tabIndex=0;e.setAttribute('role','button');e.dataset.id=b.id;e.style.setProperty('--bc',b.cor);
+  e.setAttribute('aria-label',`Livro ${b.nome}. ${fromShelf?'Está na estante: toque para tirar.':'Arraste para a estante ou toque para pôr.'}`);
+  e.innerHTML=`<span class="ic">${b.ic}</span><b>${b.nome}</b><small>${b.sub}</small>`;enableDrag(e,b.id,fromShelf);return e};
+function renderLibrary(){lib.replaceChildren(...BOOKS.map(b=>{const e=bookEl(b,false);if(shelf.includes(b.id))e.classList.add('used');return e}))}
+function renderShelf(){shelfEl.replaceChildren(...shelf.map((id,i)=>{const s=document.createElement('div');s.className='slot';s.dataset.i=i;
+  if(id)s.appendChild(bookEl(BYID[id],true));else s.textContent='arraste um livro aqui';return s}))}
+function status(){const st=$('status'),ids=shelf.filter(Boolean);
+  if(!trained){st.className='status empty';st.textContent=ids.length?'Pronto para treinar':'Memória vazia'}
+  else if(ids.join()!==trained.ids.join()){st.className='status stale';st.textContent='Estante mudou! Treine de novo'}
+  else{st.className='status ok';st.textContent='Memória atualizada'}}
+function refreshShelf(){renderLibrary();renderShelf();status()}
+function place(id,i,fromIdx){
+  if(training)return;
+  const was=shelf.indexOf(id);
+  if(fromIdx==null&&was>=0){FX.sfx('no');say('Esse livro <b>já está na estante</b>! Escolha outro. 📚');return}
+  if(fromIdx!=null)shelf[fromIdx]=null;
+  if(i<0){i=shelf.indexOf(null);if(i<0){if(fromIdx!=null)shelf[fromIdx]=id;FX.sfx('no');say('A estante está <b>cheia</b>! Tire um livro (arraste para fora) antes de pôr outro.');return}}
+  shelf[i]=id;FX.sfx('drop');refreshShelf();
+  const s=shelfEl.children[i];if(s)FX.burst(s,[BYID[id].ic,'✨'],8);
+  say(`Pus o livro <b>${BYID[id].nome}</b> na estante. Aperte <b>Treinar</b> para o robô ler!`);
+}
+function removeAt(i){if(training||!shelf[i])return;shelf[i]=null;FX.sfx('pop');refreshShelf()}
+function enableDrag(el,id,fromShelf){
+  el.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    e.preventDefault();const sx=e.clientX,sy=e.clientY;let ghost=null,moved=false;
+    const slotIdx=fromShelf?+el.parentElement.dataset.i:null;
+    const over=(x,y)=>{document.querySelectorAll('.over').forEach(n=>n.classList.remove('over'));const t=document.elementFromPoint(x,y);
+      const sl=t&&t.closest('.slot'),sh=t&&t.closest('#shelf'),lb=t&&t.closest('#library');(sl||sh||lb)&&(sl||sh||lb).classList.add('over')};
+    const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){moved=true;ghost=el.cloneNode(true);ghost.classList.add('ghost');document.body.appendChild(ghost);el.classList.add('lifted');document.body.classList.add('dragging')}
+      if(moved){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';over(ev.clientX,ev.clientY)}};
+    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+      document.querySelectorAll('.over').forEach(n=>n.classList.remove('over'));document.body.classList.remove('dragging');ghost&&ghost.remove();el.classList.remove('lifted');
+      if(!moved){clickBook(id,fromShelf,slotIdx);return}
+      const t=document.elementFromPoint(ev.clientX,ev.clientY),sl=t&&t.closest('.slot'),sh=t&&t.closest('#shelf');
+      if(sl)place(id,+sl.dataset.i,slotIdx);else if(sh)place(id,-1,slotIdx);else if(fromShelf)removeAt(slotIdx)};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  });
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clickBook(id,fromShelf,fromShelf?+el.parentElement.dataset.i:null)}});
+}
+function clickBook(id,fromShelf,idx){if(fromShelf)removeAt(idx);else{const w=shelf.indexOf(id);if(w>=0)removeAt(w);else place(id,-1,null)}}
+$('clear').onclick=()=>{if(training)return;shelf=[null,null,null];refreshShelf();FX.sfx('pop');say('Estante vazia. Escolha novos livros para o robô ler!')};
+
+/* ---------- treinar ---------- */
+function showMemory(){
+  const ids=trained?trained.ids:[],comp=$('comp'),cl=$('compl');
+  if(!ids.length){comp.hidden=true;cl.replaceChildren();$('peek').replaceChildren();return}
+  comp.hidden=false;comp.replaceChildren(...ids.map(id=>{const i=document.createElement('i');i.style.background=BYID[id].cor;i.style.flex=1;i.title=BYID[id].nome;return i}));
+  cl.replaceChildren(...ids.map(id=>{const s=document.createElement('span');s.textContent=`${BYID[id].ic} ${BYID[id].nome} ${Math.round(100/ids.length)}%`;return s}));
+  const li=[];ids.forEach(id=>[...new Set(BYID[id].frases)].slice(0,8).forEach(f=>{const x=document.createElement('li');x.textContent=BYID[id].ic+' '+cap(f)+'.';li.push(x)}));
+  $('peek').replaceChildren(...li);
+}
+async function train(){
+  const ids=shelf.filter(Boolean);if(training)return;
+  if(!ids.length){FX.sfx('no');say('A estante está vazia! <b>Arraste um livro</b> para ela antes de treinar.');return}
+  training=true;$('train').disabled=true;const pr=$('prog'),bar=$('progbar');pr.classList.add('on');bar.style.width='0';
+  for(let i=0;i<ids.length;i++){const b=BYID[ids[i]];say(`📖 Lendo o livro <b>${b.nome}</b> ${b.ic}...`);
+    const t0=performance.now();await new Promise(res=>{const f=n=>{const p=Math.min(1,(n-t0)/650);bar.style.width=((i+p)/ids.length*100)+'%';if(Math.random()<.2)FX.sfx('read');p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+  trained={ids,model:build(ids.flatMap(id=>BYID[id].frases))};
+  pr.classList.remove('on');training=false;$('train').disabled=false;status();showMemory();
+  resetSentence();cheer();FX.sfx('win');FX.burst($('train'),['📖','✨','⭐']);
+  if(new Set(ids).size>=2){done.m1=true}
+  say(`Treino pronto! Agora o robô só sabe o que leu em: ${ids.map(i=>BYID[i].ic+' '+BYID[i].nome).join(', ')}. Faça uma pergunta! 👇`);
   missions();
 }
-function sample(){
-  let r=Math.random();const p=predict();
-  for(const x of p){if((r-=x.p)<=0)return x.w}
-  return p[0].w;
-}
-$('auto').onclick=()=>{if(ended())return;autoPresses++;const w=sample();pick(w,false);
-  if(!ended())say(`O robô sorteou <b>"${w}"</b>. Palavras com barras grandes saem mais, mas as outras também podem sair!`);missions()};
-function restart(){words=['o'];sentenceHadClick=false;render();}
-$('again').onclick=()=>{restart();say('Vamos de novo! Escolha a próxima palavra depois de <b>"O"</b>.')};
+$('train').onclick=train;
 
-function setBook(k,announce){
-  book=k;
-  [...$('books').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
-  $('peek').replaceChildren(...BOOKS[k].frases.map(f=>{const li=document.createElement('li');li.textContent=cap(f)+'.';return li}));
-  restart();
-  say(announce?`Agora o robô leu <b>outro livro</b>. Veja como os palpites mudaram!`:'Oi! Eu li um livro. Escolha a próxima palavra depois de <b>"O"</b>.');
+/* ---------- perguntas e frase do meu robô ---------- */
+function say(t){$('say').innerHTML=t}
+const ended=()=>words[words.length-1]==='.'||words.length>=prompt.w.length+7;
+function resetSentence(){words=[...prompt.w];handClick=false;renderSentence();renderOpts()}
+function renderPrompts(){$('prompts').replaceChildren(...PROMPTS.map(p=>{const b=document.createElement('button');b.type='button';b.textContent=`${p.ic} ${p.q}`;b.setAttribute('aria-pressed',p===prompt);
+  b.onclick=()=>{prompt=p;renderPrompts();resetSentence();$('cmpq').textContent=p.ic+' '+p.q;say(trained?`Pergunta nova: <b>${p.q}</b> Escolha a próxima palavra!`:'Primeiro <b>treine o robô</b> com alguns livros. Depois escolha as palavras!');cleanArena()};return b}));$('cmpq').textContent=prompt.ic+' '+prompt.q}
+function renderSentence(){const s=$('sentence');s.replaceChildren();
+  words.filter(w=>w!=='.').forEach((w,i)=>{const e=document.createElement('span');e.textContent=i?w:cap(w);s.appendChild(e)});
+  const e=document.createElement('span');if(ended()){e.textContent='.'}else{e.className='blank';e.textContent='?'}s.appendChild(e)}
+function renderOpts(){const o=$('opts');o.replaceChildren();
+  if(!trained){const p=document.createElement('p');p.className='hint';p.textContent='🔒 Treine o robô na Fase 1 para ele conseguir responder.';o.appendChild(p);$('auto').disabled=true;return}
+  $('auto').disabled=false;if(ended())return;
+  predict(trained.model,words).slice(0,4).forEach(({w,p})=>{const b=document.createElement('button');b.className='opt';
+    b.innerHTML=`<span></span><div class="bar"><i></i></div><span class="pct"></span>`;
+    b.children[0].textContent=w==='.'?'⏹️ fim':w;b.children[1].firstChild.style.width=Math.round(p*100)+'%';b.children[2].textContent=Math.round(p*100)+'%';
+    b.setAttribute('aria-label',`${w==='.'?'terminar a frase':w}, ${Math.round(p*100)} por cento`);b.onclick=()=>pick(w,true);o.appendChild(b)})}
+function pick(w,byHand){
+  if(ended()||!trained)return;if(byHand)handClick=true;words.push(w);if(words.length>=prompt.w.length+7&&w!=='.')words.push('.');
+  FX.sfx('pick');renderSentence();renderOpts();
+  if(ended()){if(handClick)done.m2=true;say(`Frase pronta! O robô escreveu <b>uma palavra de cada vez</b>, sempre adivinhando a próxima. Troque os livros e pergunte de novo!`);FX.burst($('sentence'),['✨','⭐'],12)}
+  else say(`Escolhi <b>"${w}"</b>. E agora? Quanto maior a barra, mais o robô acha que essa palavra vem depois.`);
+  missions();
 }
-Object.entries(BOOKS).forEach(([k,b])=>{
-  const e=document.createElement('button');e.textContent=b.nome;e.dataset.k=k;
-  e.onclick=()=>{if(k!==book)setBook(k,true)};$('books').appendChild(e);
-});
-setBook('bichos',false);missions();
+$('auto').onclick=()=>{if(!trained)return;if(ended())resetSentence();autoPresses++;let r=Math.random();const p=predict(trained.model,words);let w=p[0].w;for(const x of p){if((r-=x.p)<=0){w=x.w;break}}
+  pick(w,false);if(!ended())say(`O robô sorteou <b>"${w}"</b>. Palavras com barras grandes saem mais, mas as outras também podem sair!`);missions()};
+$('again').onclick=()=>{resetSentence();say('Vamos de novo! Escolha a próxima palavra.')};
+
+/* ---------- arena das LLMs ---------- */
+const arena=$('arena');
+function cleanArena(){cmpToken++;$('insight').hidden=true;buildArena()}
+function buildArena(){arena.replaceChildren(...[...LLMS,{k:'meu',nome:'Meu robô',ic:'🤖'}].map(l=>{const d=document.createElement('div');d.className='llm';d.id='llm-'+l.k;
+  const cor=l.k==='meu'?'#ffcc33':BYID[l.k].cor;d.style.setProperty('--lc',cor);
+  const lido=l.k==='meu'?(trained?trained.ids.map(i=>BYID[i].nome).join(' + '):'ainda não leu nada'):'leu só o livro '+BYID[l.k].nome;
+  d.innerHTML=`<div class="face">${l.ic}</div><h3>${l.nome}</h3><small>${lido}</small><div class="ans empty">?</div>`;return d}))}
+$('cmp').onclick=async()=>{
+  const tok=++cmpToken;FX.sfx('pick');$('insight').hidden=true;buildArena();
+  const list=[...LLMS.map(l=>({k:l.k,model:MODELS[l.k]})),{k:'meu',model:trained&&trained.model}];
+  list.forEach(l=>document.getElementById('llm-'+l.k).classList.add('think'));
+  const out=[];
+  for(const l of list){await new Promise(r=>setTimeout(r,550));if(tok!==cmpToken)return;
+    const card=document.getElementById('llm-'+l.k),ans=card.querySelector('.ans');card.classList.remove('think');
+    if(!l.model){ans.textContent='Sem treino! Treine meu robô na Fase 1.';continue}
+    const w=greedy(l.model,prompt.w);out.push(sentenceOf(w));ans.classList.remove('empty');ans.textContent='';
+    const full=sentenceOf(w).split(' ');for(let i=0;i<full.length;i++){if(tok!==cmpToken)return;ans.textContent=full.slice(0,i+1).join(' ');FX.sfx('read');await new Promise(r=>setTimeout(r,170))}}
+  if(tok!==cmpToken)return;
+  compared.add(prompt.id);const ins=$('insight');ins.hidden=false;
+  ins.textContent=new Set(out.slice(0,3)).size===3?'😮 Mesma pergunta, três respostas diferentes! Cada LLM só conhece o que leu no treino.':'Cada LLM responde com o que mais viu nos livros que leu.';
+  cheer();FX.burst($('insight'),['🌍','✨','⭐']);bolhiaSay('Viu só? Respostas bem diferentes! Experimente outra pergunta. 🌍',6000);missions();
+};
+
+/* ---------- começa o jogo ---------- */
+renderPrompts();refreshShelf();buildArena();renderSentence();renderOpts();
+say('Oi! Eu ainda não li nada. <b>Arraste livros</b> para a estante e aperte <b>Treinar</b>!');
+missions();
 })();
 </script>
 </body>
