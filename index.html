@@ -193,7 +193,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 <div id="view-arena" class="view" role="tabpanel" aria-labelledby="tab-arena" hidden>
 <div class="stop"><div class="badge">FASE 3 DE 4<span aria-hidden="true"><i data-k="biblio"></i><i data-k="pergunta"></i><i data-k="arena" class=here></i><i data-k="passe"></i></span></div><h2>Arena das 3 LLMs</h2><p>Mesma pergunta, três robôs que leram livros de países diferentes.</p><button type="button" class="info" aria-expanded="false">💡 Entenda</button><div class="next"><button type="button" data-next="passe">Próxima: Passe (fase 4) ▶</button></div></div>
 <div class="body">
- <div class="row" style="margin:0"><button type="button" class="primary" id="cmp">🌍 Perguntar aos robôs</button><span class="hint" id="cmpq"></span></div>
+ <div class="row" style="margin:0"><button type="button" class="primary" id="cmp">🌍 Perguntar aos robôs</button><span class="hint">Pergunta:</span><div class="row" id="cmpq" role="group" aria-label="Escolha a pergunta da Arena" style="margin:0"></div></div>
  <div class="arena" id="arena"></div>
  <div class="insight" id="insight" hidden></div>
 </div><aside class="learn" hidden><button type="button" class="x">✕ Fechar</button><h2>Arena das 3 LLMs</h2><p>Mesma pergunta, três robôs que leram <b>livros de países diferentes</b>. Cada um responde com o que mais viu no treino.</p><p class="simu"><b>Para pensar:</b> trocou os livros? Trocou a <b>memória</b>, e as respostas mudam. Uma LLM treinada na China, nos EUA ou no Brasil pode responder de jeitos bem diferentes.</p></aside>
@@ -520,8 +520,12 @@ $('train').onclick=train;
 function say(t){$('say').innerHTML=t}
 const ended=()=>words[words.length-1]==='.'||words.length>=prompt.w.length+7;
 function resetSentence(){words=[...prompt.w];handClick=false;renderSentence();renderOpts()}
-function renderPrompts(){$('prompts').replaceChildren(...PROMPTS.map(p=>{const b=document.createElement('button');b.type='button';b.textContent=`${p.ic} ${p.q}`;b.setAttribute('aria-pressed',p===prompt);
-  b.onclick=()=>{prompt=p;renderPrompts();resetSentence();$('cmpq').textContent=p.ic+' '+p.q;say(trained?`Pergunta nova: <b>${p.q}</b> Escolha a próxima palavra!`:'Primeiro <b>treine o robô</b> com alguns livros. Depois escolha as palavras!');cleanArena()};return b}));$('cmpq').textContent=prompt.ic+' '+prompt.q}
+function renderPrompts(){
+  // os mesmos botões aparecem na fase 2 e na Arena
+  for(const [id,curto] of [['prompts',false],['cmpq',true]])$(id).replaceChildren(...PROMPTS.map(p=>{const b=document.createElement('button');b.type='button';
+    b.textContent=curto?`${p.ic} ${cap(p.id)}${compared.has(p.id)?' ✓':''}`:`${p.ic} ${p.q}`;b.title=p.q;b.setAttribute('aria-pressed',p===prompt);
+    b.onclick=()=>{prompt=p;renderPrompts();resetSentence();say(trained?`Pergunta nova: <b>${p.q}</b> Escolha a próxima palavra!`:'Primeiro <b>treine o robô</b> com alguns livros. Depois escolha as palavras!');cleanArena()};return b}));
+}
 function renderSentence(){const s=$('sentence');s.replaceChildren();
   words.filter(w=>w!=='.').forEach((w,i)=>{const e=document.createElement('span');e.textContent=i?w:cap(w);s.appendChild(e)});
   const e=document.createElement('span');if(ended()){e.textContent='.'}else{e.className='blank';e.textContent='?'}s.appendChild(e)}
@@ -561,8 +565,9 @@ $('cmp').onclick=async()=>{
     const w=greedy(l.model,prompt.w);out.push(sentenceOf(w));ans.classList.remove('empty');ans.textContent='';
     const full=sentenceOf(w).split(' ');for(let i=0;i<full.length;i++){if(tok!==cmpToken)return;ans.textContent=full.slice(0,i+1).join(' ');FX.sfx('read');await new Promise(r=>setTimeout(r,170))}}
   if(tok!==cmpToken)return;
-  compared.add(prompt.id);const ins=$('insight');ins.hidden=false;
+  compared.add(prompt.id);renderPrompts();const ins=$('insight');ins.hidden=false;
   ins.textContent=new Set(out.slice(0,3)).size===3?'😮 Mesma pergunta, três respostas diferentes! Cada LLM só conhece o que leu no treino.':'Cada LLM responde com o que mais viu nos livros que leu.';
+  if(compared.size<2)ins.textContent+=' Agora escolha outra pergunta ali em cima e compare de novo!';
   cheer();FX.burst($('insight'),['🌍','✨','⭐']);bolhiaSay('Viu só? Respostas bem diferentes! Experimente outra pergunta. 🌍',6000);missions();
 };
 
