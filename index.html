@@ -1,226 +1,226 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robô das Palavras</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
 <style>
-:root{--bg:#0d1030;--card:#171c4a;--card2:#10143a;--ink:#f1f3ff;--soft:#aab2e6;--line:#3a4392;--accent:#6b7bff;--sun:#ffcc33;--ok:#3ddc97;--no:#ff6b6b;--shade:#05071d;--px:'Press Start 2P','Courier New',monospace;color-scheme:dark}
-*{box-sizing:border-box;border-radius:0}
-body{margin:0;background:var(--bg) linear-gradient(rgba(255,255,255,.03) 50%,transparent 50%) 0 0/100% 4px;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:14px 16px 50px}
-h1,h2,h3{font-family:var(--px);font-weight:400;line-height:1.45;text-transform:uppercase;margin:0 0 10px;overflow-wrap:anywhere}
-h1{font-size:clamp(1rem,3.6vw,1.5rem);color:var(--sun);text-shadow:3px 3px 0 var(--shade)}
-h2{font-size:.85rem}
-h3{font-size:.62rem}
-p{margin:0 0 8px}
-.topbar{display:flex;justify-content:flex-end}
-.hero{display:flex;align-items:center;gap:14px}
-.hero .mascot{position:relative;flex:none;width:140px;background:none;border:0;padding:0;min-height:0;cursor:pointer;box-shadow:none}
-.hero .mascot:active{transform:none;box-shadow:none}
-.mslot{min-height:58px;margin-top:6px}
-.mbubble{position:relative;display:inline-block;max-width:100%;background:#fff;color:#17214a;border:3px solid var(--sun);padding:8px 12px;font-weight:800;font-size:15px;line-height:1.35;margin-left:28px;box-shadow:4px 4px 0 var(--shade);transition:opacity .3s}
-.mbubble::before{content:"";position:absolute;left:22px;top:-12px;border:8px solid transparent;border-top:0;border-bottom-color:var(--sun)}
-.mbubble.off{opacity:0}
-.bolhia{display:block;width:100%;height:auto;overflow:visible}
-.bolhia .float{animation:b-float 3s ease-in-out infinite}
-.bolhia .eyes{animation:b-blink 3.8s infinite;transform-box:fill-box;transform-origin:center}
-.bolhia .wingL{animation:b-flapL 2.6s ease-in-out infinite;transform-origin:62px 66px}
-.bolhia .wingR{animation:b-flapR 2.6s ease-in-out infinite;transform-origin:138px 66px}
-.bolhia .halo{animation:b-halo 2.2s ease-in-out infinite}
-.bolhia.cheer .float{animation:b-jump 1s}
-.bolhia.cheer .wingL{animation:b-flapL .25s 4}
-.bolhia.cheer .wingR{animation:b-flapR .25s 4}
-@keyframes b-float{50%{transform:translateY(-5px)}}
-@keyframes b-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@keyframes b-flapL{50%{transform:rotate(-9deg)}}
-@keyframes b-flapR{50%{transform:rotate(9deg)}}
-@keyframes b-halo{50%{transform:translateY(-3px)}}
-@keyframes b-jump{30%{transform:translateY(-20px) rotate(-6deg)}60%{transform:translateY(-8px) rotate(6deg)}}
-.b3d{display:block;aspect-ratio:1.15}.b3d canvas{width:100%;height:100%;display:block}
-.small-bot{flex:none;width:86px}
-.pass .b3d{width:150px;margin:0 auto}
-@media(max-width:560px){.hero{flex-direction:column;text-align:center;gap:6px}.hero .mascot{width:120px}}
-
-/* botões de fliperama */
-button{font:400 10px/1.5 var(--px);text-transform:uppercase;color:var(--ink);background:var(--card);border:3px solid var(--ink);padding:11px 13px;cursor:pointer;min-height:46px;box-shadow:0 4px 0 var(--shade);transition:transform .08s}
-button:hover:not(:disabled){background:#232a66}
-button:active:not(:disabled){transform:translateY(4px);box-shadow:none}
-button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,.book:focus-visible,.slot:focus-visible{outline:3px dashed var(--sun);outline-offset:3px}
-button.primary{background:var(--sun);color:#17214a;border-color:#fff}
-button.primary:hover:not(:disabled){background:#ffe27a}
-button[aria-pressed=true]{background:var(--accent);border-color:#fff}
-.topbar button{min-height:38px;padding:8px 10px;font-size:9px}
-
-.card{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--shade);padding:16px;margin:18px 0}
-.card>h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--sun)}
-.lvl{font:400 9px var(--px);background:var(--sun);color:#17214a;padding:4px 7px}
-.hint{color:var(--soft);font-size:15px}
-
-.missions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
-.missions li{display:flex;gap:8px;align-items:flex-start;padding:10px;background:var(--card2);border:3px solid var(--line);font-size:14.5px;line-height:1.35}
-.missions li.done{border-color:var(--ok);background:#0f2a2a}
-.missions .chk{font-size:22px;line-height:1}
-.xp{height:16px;border:3px solid var(--ink);background:var(--card2);margin-top:12px}
-.xp i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--ok) 0 10px,#2bb87a 10px 12px);transition:width .5s steps(8)}
-
-/* biblioteca e estante */
-.library{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;padding:10px;background:var(--card2);border:3px dashed var(--line);min-height:100px}
-.library.over{border-color:var(--sun);background:#1b1f55}
-.book{--bc:#6b7bff;position:relative;display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;padding:10px 6px 8px;background:var(--card);border:3px solid var(--ink);border-left:12px solid var(--bc);box-shadow:4px 4px 0 var(--shade);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .12s}
-.book:hover{transform:translate(-2px,-3px) rotate(-1.5deg);box-shadow:6px 7px 0 var(--shade)}
-.book .ic{font-size:34px;line-height:1.1}
-.book b{font:400 9px/1.35 var(--px);text-transform:uppercase}
-.book small{color:var(--soft);font-size:12.5px;line-height:1.2}
-.book.used{opacity:.35;filter:grayscale(.7)}
-.book.lifted{opacity:.25}
-.book.ghost{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-60%) rotate(-6deg) scale(1.08);opacity:.95;width:120px;box-shadow:8px 10px 0 #0006}
-body.dragging,body.dragging *{cursor:grabbing!important}
-.shelfwrap{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
-.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 12px 16px;background:#2a1f55;border:3px solid var(--ink);border-bottom-width:12px;border-bottom-color:#8a5a2b;position:relative}
-.shelf.over{background:#3a2a73}
-.slot{min-height:122px;display:grid;place-items:center;border:3px dashed #7d6cc4;background:#1c1546;color:#9d90d8;font:400 8.5px/1.6 var(--px);text-align:center;padding:6px;text-transform:uppercase}
-.slot.over{border-color:var(--sun);background:#34286c;color:var(--sun)}
-.slot .book{width:100%;height:100%}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-.status{font:400 9px/1.6 var(--px);padding:7px 9px;border:3px solid var(--line);text-transform:uppercase}
-.status.ok{border-color:var(--ok);color:var(--ok)}
-.status.stale{border-color:var(--sun);color:var(--sun);animation:blink 1s steps(2) infinite}
-.status.empty{color:var(--soft)}
-@keyframes blink{50%{opacity:.55}}
-.prog{height:18px;border:3px solid var(--ink);background:var(--card2);margin-top:12px;display:none}
-.prog.on{display:block}
-.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--accent) 0 10px,#8c98ff 10px 12px)}
-.comp{display:flex;height:22px;border:3px solid var(--ink);margin-top:10px;background:var(--card2)}
-.comp i{display:block;height:100%;min-width:4px;transition:flex .4s}
-.comp-l{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:14px;color:var(--soft)}
-details{margin-top:12px;color:var(--soft)}
-summary{cursor:pointer;font:400 9px var(--px);text-transform:uppercase;color:var(--ink)}
-details ul{margin:8px 0 0;padding-left:22px;max-height:170px;overflow:auto;font-size:14.5px}
-
-/* pergunta e robô */
-.prompts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
-.prompts button{flex:1 1 170px;text-align:left;font-size:9px}
-.robot{display:flex;gap:12px;align-items:center;margin-top:10px}
-.bubble{background:var(--card2);border:3px solid var(--line);padding:10px 14px;flex:1;font-size:16px}
-.sentence{font-size:26px;font-weight:800;min-height:56px;margin:14px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.sentence span{background:var(--sun);color:#17214a;padding:2px 12px;border:3px solid #fff;box-shadow:3px 3px 0 var(--shade);animation:pop .25s}
-.sentence .blank{background:transparent;color:var(--soft);border:3px dashed var(--line);box-shadow:none}
+:root{--bg:#f2f5fb;--card:#fff;--fg:#1d1a3d;--muted:#55547a;--line:#c9cde3;--ink:#1d1a3d;--accent:#5b32c4;--sun:#ffc928;--ok:#137a45;--no:#c4302b;--c:#5b32c4;--cfg:#fff;--letter:#120d3a;--S:1;
+--display:'Bricolage Grotesque','Atkinson Hyperlegible',system-ui,sans-serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#121028;--card:#1d1a3d;--fg:#f2f0ff;--muted:#b4b1d6;--line:#3a3668;--ink:#000;--accent:#a78bff;--ok:#55d894;--no:#ff8f87}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--letter);color:var(--fg);font:400 15px/1.45 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:1.7rem;font-weight:800;letter-spacing:-.02em}h2{font-size:1.45rem;font-weight:800}h3{font-size:1.05rem;font-weight:800}
+p{margin:0 0 6px}small{font-size:12.5px;line-height:1.3;color:var(--muted)}
+.wrap{position:fixed;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;transform:scale(var(--S));transform-origin:50% 50%;padding:10px 22px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden;
+ background-color:var(--bg);background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:22px 22px;border-radius:14px}
+button{font:700 14px var(--body);border:2px solid var(--ink);border-radius:10px;padding:7px 12px;background:var(--card);color:var(--fg);cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .08s,box-shadow .08s,background-color .2s}
+button:not(:disabled):hover{background-color:color-mix(in srgb,var(--sun) 22%,var(--card))}
+button.primary{background:var(--sun);color:#1d1a3d}button.primary:not(:disabled):hover{background:#ffd75c}
+button:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,.book:focus-visible,.slot:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button[aria-pressed=true]{background:var(--accent);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;min-width:0;min-height:0}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.opts{display:grid;gap:8px}
-.opt{display:grid;grid-template-columns:120px 1fr 46px;gap:10px;align-items:center;text-align:left;padding:6px 12px;font-family:system-ui,sans-serif;font-size:16px;font-weight:800;text-transform:none}
-.opt .bar{height:16px;background:var(--card2);border:2px solid var(--line)}
-.opt .bar i{display:block;height:100%;background:var(--accent);transition:width .4s steps(8)}
-.opt .pct{text-align:right;color:var(--soft)}
-
-/* arena das LLMs */
-.arena{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:12px}
-.llm{--lc:#6b7bff;background:var(--card2);border:3px solid var(--lc);box-shadow:5px 5px 0 var(--shade);padding:12px;display:flex;flex-direction:column;gap:6px;min-height:200px}
-.llm .face{font-size:44px;line-height:1;text-align:center}
-.llm h3{color:var(--lc);text-align:center;margin:0}
-.llm small{color:var(--soft);text-align:center;font-size:13px}
-.llm .ans{flex:1;background:#fff;color:#17214a;border:3px solid var(--lc);padding:8px 10px;font-weight:800;font-size:16px;line-height:1.35;position:relative;min-height:70px}
-.llm .ans.empty{background:var(--card);color:var(--soft);font-weight:600}
-.llm.think .face{animation:bob .5s steps(2) infinite}
+@keyframes plop{from{transform:scale(.7);opacity:0}}
+@keyframes stick{from{transform:scale(2.2) rotate(-30deg);opacity:0}}
+@keyframes glowring{to{box-shadow:0 3px 0 var(--ink),0 0 0 6px #ffc92877,0 0 22px #ffc928}}
+@keyframes barpulse{40%{filter:brightness(1.6)}}
 @keyframes bob{50%{transform:translateY(-6px)}}
-.insight{margin-top:12px;padding:10px 12px;border:3px solid var(--sun);background:#2a2550;font-weight:700}
+@keyframes blink{50%{opacity:.55}}
 
-.pass{text-align:center;border-color:var(--sun);background:linear-gradient(135deg,var(--card),#ffcc3333)}
-.pass .big{font-size:56px}
-.think li{margin-bottom:6px}
+/* topo */
+header{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;height:76px}
+.hero{display:flex;align-items:center;gap:8px}
+.hero .mascot{position:relative;flex:none;width:84px;height:74px;background:none;border:0;padding:0;box-shadow:none;cursor:pointer}
+.herotxt p{margin:3px 0 0;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}.herotxt p b{color:var(--accent)}
+.mbubble{position:fixed;left:26px;bottom:20px;z-index:40;width:max-content;max-width:300px;background:#fff;color:#1d1a3d;border:2px solid #1d1a3d;border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;line-height:1.35;animation:plop .35s;transition:opacity .3s;pointer-events:none;box-shadow:0 3px 0 #1d1a3d}
+.mbubble.off{opacity:0}
+.b3d{display:block;aspect-ratio:1.15}.b3d canvas{width:100%;height:100%;display:block}
+.bolhia{display:block;width:100%;height:auto;overflow:visible}
+.bolhia .float{animation:b-float 3s ease-in-out infinite}.bolhia .eyes{animation:b-blink 3.8s infinite;transform-box:fill-box;transform-origin:center}
+.bolhia .wingL{animation:b-flapL 2.6s ease-in-out infinite;transform-origin:62px 66px}.bolhia .wingR{animation:b-flapR 2.6s ease-in-out infinite;transform-origin:138px 66px}
+.bolhia .halo{animation:b-halo 2.2s ease-in-out infinite}.bolhia.cheer .float{animation:b-jump 1s}
+@keyframes b-float{50%{transform:translateY(-5px)}}@keyframes b-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes b-flapL{50%{transform:rotate(-9deg)}}@keyframes b-flapR{50%{transform:rotate(9deg)}}@keyframes b-halo{50%{transform:translateY(-3px)}}
+@keyframes b-jump{30%{transform:translateY(-20px) rotate(-6deg)}60%{transform:translateY(-8px) rotate(6deg)}}
+#toggleAudio{font-size:17px;padding:6px 10px;line-height:1}
+
+.tabs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px 0 0;align-self:stretch;max-width:760px;margin:0 auto;width:100%}
+.tabs::before{content:"";position:absolute;left:12.5%;right:12.5%;top:27px;border-top:4px dashed var(--line)}
+.tabs::after{content:"";position:absolute;left:12.5%;top:25px;height:8px;border-radius:4px;background:linear-gradient(90deg,#1f9d57,#7ee28f);width:calc(75%*var(--p,0));transition:width .9s cubic-bezier(.3,1.3,.5,1);box-shadow:0 0 10px #3be08a99}
+.tabs.bump::after{animation:barpulse .8s}
+.tabs button,.tabs button:not(:disabled):hover{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;box-shadow:none;font-size:12px;line-height:1.2;color:var(--fg)}
+.tabs i{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);font-style:normal;font-size:21px;transition:transform .25s cubic-bezier(.3,1.8,.5,1),background-color .2s}
+.tabs b{position:absolute;left:-7px;top:-7px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font:800 11px var(--display)}
+.tabs button:hover i{transform:translateY(-3px) rotate(-8deg)}
+.tabs button[aria-selected=true] i{background:var(--tc);transform:scale(1.14)}
+.tabs button[aria-selected=true] span{font-weight:700;text-decoration:underline;text-decoration-color:var(--tc);text-decoration-thickness:4px;text-underline-offset:5px}
+.tabs button.won i::after{content:"✓";position:absolute;right:-9px;bottom:-7px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1f9d57;color:#fff;border:2px solid #fff;font:800 13px var(--body);transform:rotate(-10deg);animation:stick .6s}
+.tabs button.locked i{filter:grayscale(1);opacity:.75}
+.tabs button.locked i::after{content:"🔒";position:absolute;right:-9px;bottom:-7px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink);font-size:12px}
+.tabs button.open i{animation:glowring 1.2s ease-in-out infinite alternate}
+
+/* missões */
+.missions{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.missions li{display:flex;gap:7px;align-items:flex-start;padding:5px 9px;background:var(--card);border:2px solid var(--line);border-radius:10px;font-size:12.5px;line-height:1.25;transition:.3s}
+.missions li.done{border-color:#1f9d57;background:color-mix(in srgb,#1f9d57 14%,var(--card))}
+.missions .chk{font-size:17px;line-height:1}
+.xp{flex:none;height:8px;border:2px solid var(--ink);border-radius:6px;background:var(--card);margin-top:-2px;overflow:hidden}
+.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f9d57,#7ee28f);transition:width .6s cubic-bezier(.3,1.3,.5,1)}
+
+/* faixa da fase */
+.view{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;position:relative;animation:rise .35s}
+.stop{flex:none;display:flex;align-items:center;gap:12px;min-height:54px;background:var(--c);color:var(--cfg);border:3px solid var(--ink);border-radius:12px;padding:6px 10px 6px 8px;box-shadow:0 4px 0 var(--ink)}
+.stop .badge{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;color:#1d1a3d;border-radius:8px;padding:4px 8px;font:800 11.5px/1 var(--display);letter-spacing:.06em;white-space:nowrap}
+.stop .badge span{display:flex;gap:3px}.stop .badge i{width:8px;height:8px;border-radius:50%;background:#1d1a3d2e}.stop .badge i.here{background:#1d1a3d;transform:scale(1.25)}.stop .badge i.won{background:#1f9d57}
+.stop h2{white-space:nowrap}.stop p{flex:1;margin:0;font-size:14px;line-height:1.3;min-width:0}
+.stop .info,.stop .info:not(:disabled):hover{flex:none;background:#fff;color:#1d1a3d;padding:6px 11px}
+.next button{font-size:15px;padding:8px 14px}
+.next button.ready{background:var(--sun);color:#1d1a3d}
+#view-biblio{--c:#5b32c4}#view-pergunta{--c:#1e56b8}#view-arena{--c:#1d7a55}#view-passe{--c:#ffc928;--cfg:#1d1a3d}
+.learn{position:absolute;left:0;right:0;top:64px;bottom:0;z-index:30;background:var(--card);border:3px solid var(--ink);border-radius:14px;box-shadow:0 6px 0 var(--ink),0 0 0 2000px #120d3a99;padding:14px 22px;overflow:auto;animation:rise .25s}
+.learn>h2{margin:0 0 8px;padding-right:110px}.learn p{font-size:14.5px}.learn .x{position:absolute;right:12px;top:12px}
+.learn ul{margin:6px 0 0;padding-left:22px;font-size:14px}.learn li{margin-bottom:4px}
+.learn .simu{margin-top:10px;padding:8px 12px;border-left:6px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card));border-radius:6px}
+
+.body{flex:1;min-height:0;display:grid;gap:14px;align-items:stretch}
+.hint{color:var(--muted);font-size:13.5px;margin:2px 0 0}
+
+/* fase 1 */
+#view-biblio .body{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.library{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:10px;margin-top:8px;flex:1;min-height:0;padding:8px;background:color-mix(in srgb,var(--line) 30%,var(--card));border:2px dashed var(--line);border-radius:12px}
+.library.over{border-color:var(--sun)}
+.col{display:flex;flex-direction:column}
+.book{--bc:#6b7bff;position:relative;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;text-align:center;padding:8px 6px;background:var(--card);color:var(--fg);border:2px solid var(--ink);border-left:10px solid var(--bc);border-radius:12px;box-shadow:0 4px 0 var(--ink);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .12s}
+.book:hover{transform:translate(-2px,-3px) rotate(-1.5deg)}
+.book .ic{font-size:36px;line-height:1.1}.book b{font:800 15px var(--display)}.book small{font-size:12px;line-height:1.2}
+.book.used{opacity:.35;filter:grayscale(.7)}.book.lifted{opacity:.25}
+.book.ghost{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-60%) rotate(-6deg) scale(calc(1.08*var(--S)));opacity:.95;width:120px}
+body.dragging,body.dragging *{cursor:grabbing!important}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 12px 14px;margin-top:8px;background:#2a1f55;border:2px solid var(--ink);border-bottom:12px solid #8a5a2b;border-radius:12px;height:176px}
+.shelf.over{background:#3a2a73}
+.slot{display:grid;place-items:center;border:2px dashed #7d6cc4;border-radius:10px;background:#1c1546;color:#b3a7ea;font:700 12px/1.3 var(--body);text-align:center;padding:6px}
+.slot.over{border-color:var(--sun);background:#34286c;color:var(--sun)}.slot .book{width:100%;height:100%}
+.status{font:700 13px var(--body);padding:5px 10px;border:2px solid var(--line);border-radius:8px}
+.status.ok{border-color:#1f9d57;color:var(--ok)}.status.stale{border-color:var(--sun);animation:blink 1s steps(2) infinite}.status.empty{color:var(--muted)}
+.prog{height:14px;border:2px solid var(--ink);border-radius:8px;background:var(--card);margin-top:10px;display:none;overflow:hidden}.prog.on{display:block}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#8c98ff)}
+.comp{display:flex;height:20px;border:2px solid var(--ink);border-radius:8px;margin-top:10px;overflow:hidden}.comp i{display:block;height:100%;min-width:4px;transition:flex .4s}
+.comp-l{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--muted)}
+
+/* fase 2 */
+#view-pergunta .body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.prompts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.prompts button{text-align:left;font-size:13.5px}
+.robot{display:flex;gap:12px;align-items:center;margin-top:6px}
+.small-bot{flex:none;width:96px}
+.bubble{background:color-mix(in srgb,var(--line) 30%,var(--card));border:2px solid var(--line);border-radius:14px;padding:9px 13px;flex:1;font-weight:700;font-size:14.5px;line-height:1.35}
+.sentence{font:800 24px/1.2 var(--display);min-height:56px;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sentence span{background:var(--sun);color:#1d1a3d;padding:2px 12px;border:2px solid var(--ink);border-radius:10px;box-shadow:0 3px 0 var(--ink);animation:pop .25s}
+.sentence .blank{background:transparent;color:var(--muted);border:2px dashed var(--line);box-shadow:none}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{display:grid;grid-template-columns:130px 1fr 46px;gap:10px;align-items:center;text-align:left;padding:7px 12px;font:800 16px var(--body)}
+.opt .bar{height:16px;background:color-mix(in srgb,var(--line) 40%,var(--card));border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.opt .bar i{display:block;height:100%;background:var(--accent);transition:width .4s}.opt .pct{text-align:right;color:var(--muted)}
+
+/* fase 3 */
+#view-arena .body{grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:1fr}
+.arena{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-height:0}
+.llm{--lc:#6b7bff;background:var(--card);border:2px solid var(--lc);border-radius:14px;box-shadow:0 4px 0 var(--lc);padding:10px 12px;display:flex;flex-direction:column;gap:5px;min-height:0}
+.llm .face{font-size:40px;line-height:1;text-align:center}.llm h3{color:var(--lc);text-align:center}.llm small{text-align:center}
+.llm .ans{flex:1;background:#fff;color:#1d1a3d;border:2px solid var(--lc);border-radius:10px;padding:8px 10px;font-weight:800;font-size:16px;line-height:1.35;min-height:0}
+.llm .ans.empty{background:color-mix(in srgb,var(--line) 30%,var(--card));color:var(--muted);font-weight:600}
+.llm.think .face{animation:bob .5s steps(2) infinite}
+.insight{padding:9px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--sun);color:#1d1a3d;font-weight:700}
+
+/* fase 4 */
+#view-passe .body{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.pass{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--card),#ffc92840)}
+.pass .b3d{width:170px;margin:0 auto 6px}.pass .big,.lockbox .big{font-size:64px;line-height:1}
+.lockbox{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.lockbox h3{font-size:1.4rem;margin:6px 0}
+.think li{margin-bottom:8px}.think ul{margin:6px 0 0;padding-left:22px}
+
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
-@media(max-width:560px){.shelf{grid-template-columns:1fr 1fr 1fr;gap:6px}.slot{min-height:104px;font-size:7px}.book b{font-size:8px}.opt{grid-template-columns:96px 1fr 42px}.sentence{font-size:22px}}
+.toast{position:fixed;left:50%;translate:-50% 0;bottom:20px;background:var(--sun);color:#1d1a3d;border:3px solid #1d1a3d;font:800 calc(1.05rem*var(--S)) var(--display);border-radius:12px;padding:10px 18px;z-index:73;animation:plop .5s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<main>
-<audio id="bgm" src="audio.mp3" loop preload="auto" autoplay></audio>
-<div class="topbar"><button type="button" id="toggleAudio" aria-pressed="false">🔊 Som: ligado</button></div>
-<div class="hero">
-  <button type="button" class="mascot" id="mascot" aria-label="Conversar com Bolhia"><span id="heroBot"></span></button>
-  <div>
-    <h1>Robô das Palavras</h1>
-    <p>Com o Bolhia! Uma <b>LLM</b> escreve <b>adivinhando a próxima palavra</b>, e só conhece o que <b>leu no treino</b>. Monte a biblioteca do robô e veja as respostas mudarem!</p>
-  </div>
-</div>
-<div class="mslot"><div class="mbubble" id="mbubble" aria-live="polite"></div></div>
+.mbubble:empty{display:none}
 
-<section class="card" aria-label="Missões">
-  <h2>🎯 Suas missões</h2>
-  <ul class="missions">
+</style></head><body>
+<div class="wrap">
+<audio id="bgm" src="audio.mp3" loop preload="auto" autoplay></audio>
+<header>
+ <div class="hero"><button type="button" class="mascot" id="mascot" aria-label="Conversar com Bolhia"><span id="heroBot"></span></button>
+ <div class="herotxt"><h1>Robô das Palavras</h1><p id="progtxt">Com o Bolhia</p></div></div>
+ <nav class="tabs" id="tabs" role="tablist" aria-label="Trilha de 4 fases"><button role="tab" id="tab-biblio" aria-controls="view-biblio" style="--tc:#c3b5ff"><i aria-hidden="true"><b>1</b>📚</i><span>Biblioteca</span></button><button role="tab" id="tab-pergunta" aria-controls="view-pergunta" style="--tc:#8fdcea"><i aria-hidden="true"><b>2</b>🤖</i><span>Pergunta</span></button><button role="tab" id="tab-arena" aria-controls="view-arena" style="--tc:#93e0b5"><i aria-hidden="true"><b>3</b>🌍</i><span>Arena</span></button><button role="tab" id="tab-passe" aria-controls="view-passe" style="--tc:#ffc928"><i aria-hidden="true"><b>4</b>🎫</i><span>Passe</span></button></nav>
+ <button type="button" id="toggleAudio" aria-pressed="false" aria-label="Som" title="Som">🔊</button>
+</header>
+<ul class="missions">
     <li id="m1"><span class="chk">⬜</span><span><b>1.</b> Treine o robô com <b>2 livros</b> de países diferentes.</span></li>
     <li id="m2"><span class="chk">⬜</span><span><b>2.</b> Monte uma frase escolhendo as palavras.</span></li>
     <li id="m3"><span class="chk">⬜</span><span><b>3.</b> Aperte <b>🎲 Robô escolhe</b> 3 vezes.</span></li>
     <li id="m4"><span class="chk">⬜</span><span><b>4.</b> Compare as <b>3 LLMs</b> em 2 perguntas diferentes.</span></li>
   </ul>
-  <div class="xp" aria-hidden="true"><i id="xp"></i></div>
-</section>
+<div class="xp" aria-hidden="true"><i id="xp"></i></div>
+<div class="mbubble" id="mbubble" aria-live="polite"></div>
 
-<section class="card" aria-label="Biblioteca">
-  <h2><span class="lvl">FASE 1</span> 📚 Biblioteca do robô</h2>
-  <p class="hint"><b>Arraste</b> livros para a estante (ou toque neles) e aperte <b>Treinar</b>. O que o robô lê vira a <b>memória</b> dele.</p>
-  <div class="library" id="library" aria-label="Livros da biblioteca"></div>
-  <div class="shelfwrap">
-    <div class="shelf" id="shelf" aria-label="Estante do robô, 3 lugares"></div>
-  </div>
+<div id="view-biblio" class="view" role="tabpanel" aria-labelledby="tab-biblio">
+<div class="stop"><div class="badge">FASE 1 DE 4<span aria-hidden="true"><i data-k="biblio" class=here></i><i data-k="pergunta"></i><i data-k="arena"></i><i data-k="passe"></i></span></div><h2>Biblioteca do robô</h2><p>Arraste livros para a estante e aperte Treinar. O que ele lê vira memória.</p><button type="button" class="info" aria-expanded="false">💡 Entenda</button><div class="next"><button type="button" data-next="pergunta">Próxima: Faça uma pergunta ▶</button></div></div>
+<div class="body">
+ <section class="box col"><h3>📚 Livros da biblioteca</h3><p class="hint"><b>Arraste</b> os livros para a estante (ou toque neles).</p><div class="library" id="library" aria-label="Livros da biblioteca"></div></section>
+ <section class="box col"><h3>🤖 Estante do robô</h3>
+  <div class="shelf" id="shelf" aria-label="Estante do robô, 3 lugares"></div>
   <div class="prog" id="prog"><i id="progbar"></i></div>
-  <div class="row">
-    <button type="button" class="primary" id="train">📖 Treinar o robô</button>
-    <button type="button" id="clear">🧹 Esvaziar estante</button>
-    <span class="status empty" id="status">Memória vazia</span>
-  </div>
+  <div class="row"><button type="button" class="primary" id="train">📖 Treinar o robô</button><button type="button" id="clear">🧹 Esvaziar</button><span class="status empty" id="status">Memória vazia</span></div>
   <div class="comp" id="comp" hidden></div><div class="comp-l" id="compl"></div>
-  <details><summary>Espiar a memória do robô</summary><ul id="peek"></ul></details>
-</section>
-
-<section class="card" aria-label="Meu robô">
-  <h2><span class="lvl">FASE 2</span> 🤖 Faça uma pergunta</h2>
-  <div class="prompts" id="prompts" role="group" aria-label="Escolha a pergunta"></div>
-  <div class="robot">
-    <div class="small-bot" id="cardBot" aria-hidden="true"></div>
-    <div class="bubble" id="say" aria-live="polite"></div>
-  </div>
-  <div class="sentence" id="sentence" aria-live="polite"></div>
-  <div class="opts" id="opts"></div>
-  <div class="row">
-    <button id="auto">🎲 Robô escolhe</button>
-    <button id="again">🔄 Nova frase</button>
-  </div>
-</section>
-
-<section class="card" aria-label="Arena das LLMs">
-  <h2><span class="lvl">FASE 3</span> 🌍 Arena das 3 LLMs</h2>
-  <p class="hint">Mesma pergunta, três robôs que leram <b>livros de países diferentes</b>. Cada um responde com o que mais viu no treino.</p>
-  <div class="row" style="margin-top:0"><button type="button" class="primary" id="cmp">🌍 Perguntar aos robôs</button><span class="hint" id="cmpq"></span></div>
-  <div class="arena" id="arena"></div>
-  <div class="insight" id="insight" hidden></div>
-</section>
-
-<section class="card pass" id="pass" hidden>
-  <div id="passBot" aria-hidden="true"></div>
-  <h2 style="justify-content:center">Seu terceiro passe está liberado!</h2>
-  <p>Você mostrou que sabe como a memória e o treino de uma LLM mudam as respostas.</p>
-</section>
-
-<section class="card think">
-  <h2>💡 Para pensar</h2>
-  <ul>
-    <li>O robô <b>não entende</b> a frase como você. Ele só repete o que costuma vir depois nos textos que <b>leu</b>.</li>
-    <li>Trocou os livros? Trocou a <b>memória</b>, e as respostas mudam. Uma LLM treinada na China, nos EUA ou no Brasil pode responder de jeitos bem diferentes.</li>
-    <li>As LLMs de verdade leem <b>milhões</b> de textos, mas ainda refletem o que aparece mais neles. Ela pode errar ou ter viés: confira com um adulto ou um livro!</li>
-  </ul>
-</section>
-</main>
+ </section>
+</div><aside class="learn" hidden><button type="button" class="x">✕ Fechar</button><h2>Biblioteca do robô</h2><p>Arraste <b>livros</b> para a estante (ou toque neles) e aperte <b>Treinar</b>. O que o robô lê vira a <b>memória</b> dele.</p><h3 style="margin-top:12px">👀 Espiar a memória do robô</h3><ul id="peek"></ul></aside>
+</div>
+<div id="view-pergunta" class="view" role="tabpanel" aria-labelledby="tab-pergunta" hidden>
+<div class="stop"><div class="badge">FASE 2 DE 4<span aria-hidden="true"><i data-k="biblio"></i><i data-k="pergunta" class=here></i><i data-k="arena"></i><i data-k="passe"></i></span></div><h2>Faça uma pergunta</h2><p>Escolha as palavras e veja o robô adivinhar a próxima, uma de cada vez.</p><button type="button" class="info" aria-expanded="false">💡 Entenda</button><div class="next"><button type="button" data-next="arena">Próxima: Arena das LLMs ▶</button></div></div>
+<div class="body">
+ <section class="box"><h3>Pergunta</h3><div class="prompts" id="prompts" role="group" aria-label="Escolha a pergunta"></div>
+  <div class="robot"><div class="small-bot" id="cardBot" aria-hidden="true"></div><div class="bubble" id="say" aria-live="polite"></div></div>
+  <div class="sentence" id="sentence" aria-live="polite"></div></section>
+ <section class="box"><h3>Qual palavra vem agora?</h3><div class="opts" id="opts"></div>
+  <div class="row"><button id="auto">🎲 Robô escolhe</button><button id="again">🔄 Nova frase</button></div></section>
+</div><aside class="learn" hidden><button type="button" class="x">✕ Fechar</button><h2>Faça uma pergunta</h2><p>O robô escreve <b>uma palavra de cada vez</b>, sempre adivinhando a próxima. Quanto maior a barra, mais ele acha que essa palavra vem depois.</p><p class="simu"><b>Para pensar:</b> o robô <b>não entende</b> a frase como você. Ele só repete o que costuma vir depois nos textos que <b>leu</b>.</p></aside>
+</div>
+<div id="view-arena" class="view" role="tabpanel" aria-labelledby="tab-arena" hidden>
+<div class="stop"><div class="badge">FASE 3 DE 4<span aria-hidden="true"><i data-k="biblio"></i><i data-k="pergunta"></i><i data-k="arena" class=here></i><i data-k="passe"></i></span></div><h2>Arena das 3 LLMs</h2><p>Mesma pergunta, três robôs que leram livros de países diferentes.</p><button type="button" class="info" aria-expanded="false">💡 Entenda</button><div class="next"><button type="button" data-next="passe">Próxima: Passe (fase 4) ▶</button></div></div>
+<div class="body">
+ <div class="row" style="margin:0"><button type="button" class="primary" id="cmp">🌍 Perguntar aos robôs</button><span class="hint" id="cmpq"></span></div>
+ <div class="arena" id="arena"></div>
+ <div class="insight" id="insight" hidden></div>
+</div><aside class="learn" hidden><button type="button" class="x">✕ Fechar</button><h2>Arena das 3 LLMs</h2><p>Mesma pergunta, três robôs que leram <b>livros de países diferentes</b>. Cada um responde com o que mais viu no treino.</p><p class="simu"><b>Para pensar:</b> trocou os livros? Trocou a <b>memória</b>, e as respostas mudam. Uma LLM treinada na China, nos EUA ou no Brasil pode responder de jeitos bem diferentes.</p></aside>
+</div>
+<div id="view-passe" class="view" role="tabpanel" aria-labelledby="tab-passe" hidden>
+<div class="stop"><div class="badge">FASE 4 DE 4<span aria-hidden="true"><i data-k="biblio"></i><i data-k="pergunta"></i><i data-k="arena"></i><i data-k="passe" class=here></i></span></div><h2>Passe liberado</h2><p>Cumpra as 4 missões para liberar o seu terceiro passe.</p><button type="button" class="info" aria-expanded="false">💡 Entenda</button></div>
+<div class="body">
+ <section class="box lockbox" id="lockbox"><div class="big" aria-hidden="true">🔒</div><h3 id="lockT"></h3><p>Cumpra as 4 missões lá em cima para liberar o seu passe.</p><button type="button" class="primary" id="gopending">Ir para a fase pendente ▶</button></section>
+ <section class="box pass" id="pass" hidden><div id="passBot" aria-hidden="true" class="b3d"></div><div class="big" aria-hidden="true">🎫</div><h3>Seu terceiro passe está liberado!</h3><p>Você mostrou que sabe como a memória e o treino de uma LLM mudam as respostas.</p></section>
+ <section class="box think"><h3>💡 Para pensar</h3><ul>
+  <li>O robô <b>não entende</b> a frase como você. Ele só repete o que costuma vir depois nos textos que <b>leu</b>.</li>
+  <li>Trocou os livros? Trocou a <b>memória</b>, e as respostas mudam. Uma LLM treinada na China, nos EUA ou no Brasil pode responder de jeitos bem diferentes.</li>
+  <li>As LLMs de verdade leem <b>milhões</b> de textos, mas ainda refletem o que aparece mais neles. Ela pode errar ou ter viés: confira com um adulto ou um livro!</li></ul></section>
+</div><aside class="learn" hidden><button type="button" class="x">✕ Fechar</button><h2>Passe liberado</h2><p>Este passe prova que você entendeu que a memória e o treino de uma LLM mudam as respostas.</p></aside>
+</div>
+</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
+/* palco 16:9: tudo é desenhado em 1280×720 e ajustado à janela, sem rolagem */
+let SC=1;const RENDERERS=[];
+const PR=r=>{if(r&&!RENDERERS.includes(r))RENDERERS.push(r);return Math.min(2.5,Math.max(1,(devicePixelRatio||1)*SC))};
+function fit(){SC=Math.max(.1,Math.min(innerWidth/1280,innerHeight/720));document.documentElement.style.setProperty('--S',SC);RENDERERS.forEach(r=>{try{r.setPixelRatio(PR())}catch(e){}})}
+fit();addEventListener('resize',fit);
 
 /* ---------- Bolhia, o mascote (desenhado em SVG) ---------- */
 const BOLHIA_SVG=`<svg class="bolhia" viewBox="0 0 200 180" role="img" aria-label="Bolhia, um robô branco com visor escuro, fones roxos e asinhas de cristal">
@@ -243,7 +243,7 @@ const BOLHIA_SVG=`<svg class="bolhia" viewBox="0 0 200 180" role="img" aria-labe
 /* Bolhia em 3D (three.js), igual ao do app. Se o three.js não carregar, usa o desenho SVG. */
 function make3D(host){
   const T=THREE,cv=document.createElement('canvas');host.appendChild(cv);
-      const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+      const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(PR(R));
       const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1.15,.1,50);cam.position.set(0,.2,8);cam.lookAt(0,.2,0);
       scene.add(new T.AmbientLight(0xffffff,.75));
       const sun=new T.DirectionalLight(0xffffff,.85);sun.position.set(2.5,4,6);scene.add(sun);
@@ -324,7 +324,7 @@ bgm.volume=0.35; // volume suave para atividade com alunos
 function atualizarBotao(){
   const tocando=!bgm.paused;
   toggleAudio.setAttribute('aria-pressed',String(tocando));
-  toggleAudio.textContent=tocando?'🔊 Som: ligado':'🔇 Som: desligado';
+  toggleAudio.textContent=tocando?'🔊':'🔇';toggleAudio.setAttribute('aria-label',tocando?'Som ligado':'Som desligado');
 }
 async function tocarMusica(){
   try{await bgm.play()}catch(e){/* o navegador bloqueou o autoplay antes de um toque */}
@@ -442,8 +442,9 @@ function missions(){
   const was=document.querySelectorAll('.missions li.done').length;
   ['m1','m2','m3','m4'].forEach(k=>set(k,done[k]));
   const now=document.querySelectorAll('.missions li.done').length,all=now===4;
-  $('xp').style.width=now*25+'%';$('pass').hidden=!all;
-  if(now>was){cheer();FX.sfx('win');FX.burst($('xp'),['⭐','✨','🎉']);bolhiaSay(all?'Você conseguiu! Seu terceiro passe está liberado! 🎉':'Missão cumprida! Muito bem! ⭐',6500)}
+  $('xp').style.width=now*25+'%';$('pass').hidden=!all;$('lockbox').hidden=all;$('lockT').textContent=`Faltam ${4-now} missõ${4-now===1?'' :'es'}`;
+  if(now>was){const tb=$('tabs');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump');cheer();FX.sfx('win');FX.burst($('xp'),['⭐','✨','🎉']);bolhiaSay(all?'Você conseguiu! Seu terceiro passe está liberado! 🎉':'Missão cumprida! Muito bem! ⭐',6500)}
+  updateTrail();
 }
 
 /* ---------- biblioteca, estante e arrastar ---------- */
@@ -565,11 +566,30 @@ $('cmp').onclick=async()=>{
   cheer();FX.burst($('insight'),['🌍','✨','⭐']);bolhiaSay('Viu só? Respostas bem diferentes! Experimente outra pergunta. 🌍',6000);missions();
 };
 
+/* ---------- trilha de 4 fases, indicador de avanço e explicações ---------- */
+const TABS=['biblio','pergunta','arena','passe'];let curTab='biblio';
+function updateTrail(){
+  const ph=[done.m1,done.m2&&done.m3,done.m4],all=ph.every(Boolean),n=Object.values(done).filter(Boolean).length;
+  $('tabs').style.setProperty('--p',ph.filter(Boolean).length/3);
+  $('progtxt').innerHTML=`Fase <b>${TABS.indexOf(curTab)+1}</b> de 4 · ⭐ <b>${n}</b> de 4 missões`;
+  TABS.forEach((t,i)=>$('tab-'+t).classList.toggle('won',i<3?ph[i]:all));
+  $('tab-passe').classList.toggle('locked',!all);$('tab-passe').classList.toggle('open',all);
+  document.querySelectorAll('.badge i').forEach(b=>{const k=TABS.indexOf(b.dataset.k);b.classList.toggle('won',k<3?ph[k]:all)});
+  document.querySelectorAll('.next button').forEach((b,i)=>{b.classList.toggle('ready',ph[i]||false);b.classList.toggle('primary',ph[i]||false)});
+}
+function closeLearn(){document.querySelectorAll('.learn').forEach(l=>l.hidden=true);document.querySelectorAll('.info').forEach(b=>b.setAttribute('aria-expanded','false'))}
+function tab(name){TABS.forEach(n=>{$('view-'+n).hidden=n!==name;$('tab-'+n).setAttribute('aria-selected',n===name)});curTab=name;closeLearn();updateTrail();FX.sfx('pop')}
+TABS.forEach(n=>$('tab-'+n).onclick=()=>tab(n));
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>tab(b.dataset.next));
+document.querySelectorAll('.info').forEach(b=>b.onclick=()=>{const l=b.closest('.view').querySelector('.learn'),open=l.hidden;closeLearn();if(open){l.hidden=false;b.setAttribute('aria-expanded','true');FX.sfx('pop');l.querySelector('.x').focus()}});
+document.querySelectorAll('.learn .x').forEach(x=>x.onclick=()=>{const v=x.closest('.view');closeLearn();v.querySelector('.info').focus()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLearn()});
+$('gopending').onclick=()=>{const t=!done.m1?'biblio':!(done.m2&&done.m3)?'pergunta':'arena';tab(t)};
+
 /* ---------- começa o jogo ---------- */
 renderPrompts();refreshShelf();buildArena();renderSentence();renderOpts();
 say('Oi! Eu ainda não li nada. <b>Arraste livros</b> para a estante e aperte <b>Treinar</b>!');
 missions();
 })();
-</script>
-</body>
-</html>
+
+</script></body></html>
