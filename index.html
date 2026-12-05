@@ -139,7 +139,6 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .insight{padding:9px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--sun);color:#1d1a3d;font-weight:700}
 
 /* fase 4 */
-#view-passe .body{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
 .pass{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--card),#ffc92840)}
 .pass .b3d{width:170px;margin:0 auto 6px}.pass .big,.lockbox .big{font-size:64px;line-height:1}
 .lockbox{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.lockbox h3{font-size:1.4rem;margin:6px 0}
@@ -149,6 +148,18 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .toast{position:fixed;left:50%;translate:-50% 0;bottom:20px;background:var(--sun);color:#1d1a3d;border:3px solid #1d1a3d;font:800 calc(1.05rem*var(--S)) var(--display);border-radius:12px;padding:10px 18px;z-index:73;animation:plop .5s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .mbubble:empty{display:none}
+/* cartão do LLM */
+#view-passe .body{grid-template-columns:minmax(0,.62fr) minmax(0,1.6fr)}
+#view-passe .lockbox{grid-column:1/-1}
+.pass{gap:4px;padding:10px 14px}.pass .b3d{width:110px;height:110px;margin:0 auto}.pass h3{margin:0;font-size:1.2rem}.pass p{margin:0 0 4px;font-size:.95rem}
+.pass label{display:block;width:100%;text-align:left;font-weight:700;font-size:.85rem;margin-top:4px}.pass label small{font-weight:400}
+.pass input,.pass select{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:6px 8px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.cardbox{display:flex;align-items:center;justify-content:center;padding:8px;background:transparent;border:0}
+.cardbox canvas{max-width:100%;max-height:100%;aspect-ratio:3/2;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);background:#fff;transform:rotate(-.5deg)}
+.cardbox[hidden]{display:none}
+.qchips{display:flex;gap:6px;flex-wrap:nowrap;flex:1;min-width:0}
+.qc{flex:1 1 0;min-width:0;font-size:.8rem;padding:6px 8px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc[aria-pressed=true]{background:var(--sun);box-shadow:2px 2px 0 var(--ink)}
 
 </style></head><body>
 <div class="wrap">
@@ -193,7 +204,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 <div id="view-arena" class="view" role="tabpanel" aria-labelledby="tab-arena" hidden>
 <div class="stop"><div class="badge">FASE 3 DE 4<span aria-hidden="true"><i data-k="biblio"></i><i data-k="pergunta"></i><i data-k="arena" class=here></i><i data-k="passe"></i></span></div><h2>Arena das 3 LLMs</h2><p>Mesma pergunta, três robôs que leram livros de países diferentes.</p><button type="button" class="info" aria-expanded="false">💡 Entenda</button><div class="next"><button type="button" data-next="passe">Próxima: Passe (fase 4) ▶</button></div></div>
 <div class="body">
- <div class="row" style="margin:0"><button type="button" class="primary" id="cmp">🌍 Perguntar aos robôs</button><span class="hint">Pergunta:</span><div class="row" id="cmpq" role="group" aria-label="Escolha a pergunta da Arena" style="margin:0"></div></div>
+ <div class="row" style="margin:0"><button type="button" class="primary" id="cmp">🌍 Perguntar aos robôs</button><span class="hint" id="cmpq" hidden></span><div class="qchips" id="qchips" role="group" aria-label="Escolha a pergunta"></div></div>
  <div class="arena" id="arena"></div>
  <div class="insight" id="insight" hidden></div>
 </div><aside class="learn" hidden><button type="button" class="x">✕ Fechar</button><h2>Arena das 3 LLMs</h2><p>Mesma pergunta, três robôs que leram <b>livros de países diferentes</b>. Cada um responde com o que mais viu no treino.</p><p class="simu"><b>Para pensar:</b> trocou os livros? Trocou a <b>memória</b>, e as respostas mudam. Uma LLM treinada na China, nos EUA ou no Brasil pode responder de jeitos bem diferentes.</p></aside>
@@ -202,12 +213,12 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 <div class="stop"><div class="badge">FASE 4 DE 4<span aria-hidden="true"><i data-k="biblio"></i><i data-k="pergunta"></i><i data-k="arena"></i><i data-k="passe" class=here></i></span></div><h2>Passe liberado</h2><p>Cumpra as 4 missões para liberar o seu terceiro passe.</p><button type="button" class="info" aria-expanded="false">💡 Entenda</button></div>
 <div class="body">
  <section class="box lockbox" id="lockbox"><div class="big" aria-hidden="true">🔒</div><h3 id="lockT"></h3><p>Cumpra as 4 missões lá em cima para liberar o seu passe.</p><button type="button" class="primary" id="gopending">Ir para a fase pendente ▶</button></section>
- <section class="box pass" id="pass" hidden><div id="passBot" aria-hidden="true" class="b3d"></div><div class="big" aria-hidden="true">🎫</div><h3>Seu terceiro passe está liberado!</h3><p>Você mostrou que sabe como a memória e o treino de uma LLM mudam as respostas.</p></section>
- <section class="box think"><h3>💡 Para pensar</h3><ul>
-  <li>O robô <b>não entende</b> a frase como você. Ele só repete o que costuma vir depois nos textos que <b>leu</b>.</li>
-  <li>Trocou os livros? Trocou a <b>memória</b>, e as respostas mudam. Uma LLM treinada na China, nos EUA ou no Brasil pode responder de jeitos bem diferentes.</li>
-  <li>As LLMs de verdade leem <b>milhões</b> de textos, mas ainda refletem o que aparece mais neles. Ela pode errar ou ter viés: confira com um adulto ou um livro!</li></ul></section>
-</div><aside class="learn" hidden><button type="button" class="x">✕ Fechar</button><h2>Passe liberado</h2><p>Este passe prova que você entendeu que a memória e o treino de uma LLM mudam as respostas.</p></aside>
+ <section class="box pass" id="pass" hidden><div id="passBot" aria-hidden="true" class="b3d"></div><h3>Seu passe está liberado! 🎫</h3><p>Monte o seu Cartão do LLM:</p>
+  <label>Seu nome<input id="kid" maxlength="28" autocomplete="off" placeholder="Digite aqui"></label>
+  <label>Título<select id="ttl"><option>Treinador(a) de LLM</option><option>Mestre(a) das Palavras</option><option>Cientista de Dados Júnior</option><option>Dono(a) de Robô Falante</option></select></label>
+  <label>Professor(a) <small>(opcional)</small><input id="teacher" maxlength="28" autocomplete="off"></label></section>
+ <section class="box cardbox" id="cardbox" hidden><canvas id="cert" width="1200" height="800" role="img" aria-label="Seu Cartão do LLM"></canvas></section>
+</div><aside class="learn" hidden><button type="button" class="x">✕ Fechar</button><h2>Passe liberado</h2><p>Este passe prova que você entendeu que a memória e o treino de uma LLM mudam as respostas.</p><ul><li>O robô <b>não entende</b> a frase como você: ele só repete o que costuma vir depois nos textos que <b>leu</b>.</li><li>Trocou os livros? Trocou a <b>memória</b>, e as respostas mudam.</li><li>LLMs de verdade leem <b>milhões</b> de textos e podem errar ou ter viés: confira com um adulto ou um livro!</li></ul></aside>
 </div>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -442,7 +453,7 @@ function missions(){
   const was=document.querySelectorAll('.missions li.done').length;
   ['m1','m2','m3','m4'].forEach(k=>set(k,done[k]));
   const now=document.querySelectorAll('.missions li.done').length,all=now===4;
-  $('xp').style.width=now*25+'%';$('pass').hidden=!all;$('lockbox').hidden=all;$('lockT').textContent=`Faltam ${4-now} missõ${4-now===1?'' :'es'}`;
+  $('xp').style.width=now*25+'%';$('pass').hidden=!all;$('lockbox').hidden=all;$('cardbox').hidden=!all;if(all)drawCard();$('lockT').textContent=`Faltam ${4-now} missõ${4-now===1?'' :'es'}`;
   if(now>was){const tb=$('tabs');tb.classList.remove('bump');void tb.offsetWidth;tb.classList.add('bump');cheer();FX.sfx('win');FX.burst($('xp'),['⭐','✨','🎉']);bolhiaSay(all?'Você conseguiu! Seu terceiro passe está liberado! 🎉':'Missão cumprida! Muito bem! ⭐',6500)}
   updateTrail();
 }
@@ -520,12 +531,8 @@ $('train').onclick=train;
 function say(t){$('say').innerHTML=t}
 const ended=()=>words[words.length-1]==='.'||words.length>=prompt.w.length+7;
 function resetSentence(){words=[...prompt.w];handClick=false;renderSentence();renderOpts()}
-function renderPrompts(){
-  // os mesmos botões aparecem na fase 2 e na Arena
-  for(const [id,curto] of [['prompts',false],['cmpq',true]])$(id).replaceChildren(...PROMPTS.map(p=>{const b=document.createElement('button');b.type='button';
-    b.textContent=curto?`${p.ic} ${cap(p.id)}${compared.has(p.id)?' ✓':''}`:`${p.ic} ${p.q}`;b.title=p.q;b.setAttribute('aria-pressed',p===prompt);
-    b.onclick=()=>{prompt=p;renderPrompts();resetSentence();say(trained?`Pergunta nova: <b>${p.q}</b> Escolha a próxima palavra!`:'Primeiro <b>treine o robô</b> com alguns livros. Depois escolha as palavras!');cleanArena()};return b}));
-}
+function renderPrompts(){$('prompts').replaceChildren(...PROMPTS.map(p=>{const b=document.createElement('button');b.type='button';b.textContent=`${p.ic} ${p.q}`;b.setAttribute('aria-pressed',p===prompt);
+  b.onclick=()=>{prompt=p;renderPrompts();resetSentence();$('cmpq').textContent=p.ic+' '+p.q;say(trained?`Pergunta nova: <b>${p.q}</b> Escolha a próxima palavra!`:'Primeiro <b>treine o robô</b> com alguns livros. Depois escolha as palavras!');cleanArena()};return b}));$('cmpq').textContent=prompt.ic+' '+prompt.q;renderQ()}
 function renderSentence(){const s=$('sentence');s.replaceChildren();
   words.filter(w=>w!=='.').forEach((w,i)=>{const e=document.createElement('span');e.textContent=i?w:cap(w);s.appendChild(e)});
   const e=document.createElement('span');if(ended()){e.textContent='.'}else{e.className='blank';e.textContent='?'}s.appendChild(e)}
@@ -565,9 +572,8 @@ $('cmp').onclick=async()=>{
     const w=greedy(l.model,prompt.w);out.push(sentenceOf(w));ans.classList.remove('empty');ans.textContent='';
     const full=sentenceOf(w).split(' ');for(let i=0;i<full.length;i++){if(tok!==cmpToken)return;ans.textContent=full.slice(0,i+1).join(' ');FX.sfx('read');await new Promise(r=>setTimeout(r,170))}}
   if(tok!==cmpToken)return;
-  compared.add(prompt.id);renderPrompts();const ins=$('insight');ins.hidden=false;
+  compared.add(prompt.id);renderQ();const ins=$('insight');ins.hidden=false;
   ins.textContent=new Set(out.slice(0,3)).size===3?'😮 Mesma pergunta, três respostas diferentes! Cada LLM só conhece o que leu no treino.':'Cada LLM responde com o que mais viu nos livros que leu.';
-  if(compared.size<2)ins.textContent+=' Agora escolha outra pergunta ali em cima e compare de novo!';
   cheer();FX.burst($('insight'),['🌍','✨','⭐']);bolhiaSay('Viu só? Respostas bem diferentes! Experimente outra pergunta. 🌍',6000);missions();
 };
 
@@ -590,6 +596,72 @@ document.querySelectorAll('.info').forEach(b=>b.onclick=()=>{const l=b.closest('
 document.querySelectorAll('.learn .x').forEach(x=>x.onclick=()=>{const v=x.closest('.view');closeLearn();v.querySelector('.info').focus()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeLearn()});
 $('gopending').onclick=()=>{const t=!done.m1?'biblio':!(done.m2&&done.m3)?'pergunta':'arena';tab(t)};
+
+
+/* ---------- mini Cartão do LLM ---------- */
+function drawCard(){
+  const c=$('cert'),g=c.getContext('2d'),W=c.width,H=c.height;
+  const box=(x,y,w,h,r,f)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fillStyle=f;g.fill()};
+  const text=(t,x,y,sz,col,wt=700,font='Atkinson Hyperlegible',al='left',mx)=>{g.font=`${wt} ${sz}px "${font}","Atkinson Hyperlegible",sans-serif`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y,mx)};
+  let seed=11;const rand=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const star=(x,y,r,f,rot=0)=>{g.save();g.translate(x,y);g.rotate(rot);g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();g.fillStyle=f;g.fill();g.restore()};
+  const confetti=(x0,y0,x1,y1,n)=>{const cols=['#ff6f91','#ffc928','#3fe0c5','#5b32c4','#2b4acb','#ff9f1c'];for(let i=0;i<n;i++){const x=x0+rand()*(x1-x0),y=y0+rand()*(y1-y0),k=rand(),col=cols[i%6];
+    if(k<.35)star(x,y,8+rand()*8,col,rand()*3);else if(k<.7){g.save();g.translate(x,y);g.rotate(rand()*3);g.fillStyle=col;g.fillRect(-10,-4,20,8);g.restore()}else{g.beginPath();g.arc(x,y,4+rand()*5,0,7);g.fillStyle=col;g.fill()}}};
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  box(16,16,W-32,H-32,40,'#ffc928');box(32,32,W-64,H-64,28,'#f2f5fb');
+  g.fillStyle='#e4e8f6';for(let y=300;y<H-50;y+=40)for(let x=(y/40%2)*20+60;x<W-50;x+=40){g.beginPath();g.arc(x,y,3.5,0,7);g.fill()}
+  box(60,60,W-120,170,26,'#3a1f8f');
+  g.save();g.beginPath();g.rect(60,60,W-120,170);g.clip();g.fillStyle='#ffffff10';for(let x=-200;x<W;x+=80){g.beginPath();g.moveTo(x,230);g.lineTo(x+50,230);g.lineTo(x+250,60);g.lineTo(x+200,60);g.fill()}g.restore();
+  confetti(330,205,W-120,222,6);
+  // Bolhia
+  (()=>{const X=170,Y=150,k=.78,ell=(x,y,rx,ry,f)=>{g.beginPath();g.ellipse(X+(x-X)*k,Y+(y-Y)*k,rx*k,ry*k,0,0,7);g.fillStyle=f;g.fill()};
+    const cr=(pts,c0,c1)=>{const P=pts.map(([x,y])=>[X+(x-X)*k,Y+(y-Y)*k]),gr=g.createLinearGradient(P[0][0],P[0][1],P[1][0],P[1][1]);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=gr;g.fill();g.lineWidth=2;g.strokeStyle='#ffffff90';g.stroke()};
+    cr([[X-70,Y-18],[X-122,Y-100],[X-104,Y-92],[X-50,Y-48]],'#4fe3f5','#9ff3fb');cr([[X+70,Y-18],[X+122,Y-100],[X+104,Y-92],[X+50,Y-48]],'#4fe3f5','#9ff3fb');
+    g.save();g.shadowColor='#9a6cf5';g.shadowBlur=14;g.beginPath();g.ellipse(X,Y-76*k,44*k,11*k,-.05,0,7);g.lineWidth=7;g.strokeStyle='#b99bff';g.stroke();g.restore();
+    [-1,1].forEach(sd=>{box(X+sd*90*k-13,Y-26,26,54,12,'#6a3fc9');ell(X+sd*104,Y+1,8,22,'#a27cf2')});
+    const body=g.createRadialGradient(X-24,Y-30,8,X,Y,75);body.addColorStop(0,'#fff');body.addColorStop(1,'#dcd6ee');ell(X,Y,82,64,body);
+    ell(X,Y+3,57,40,'#120e2b');
+    g.save();g.shadowColor='#4fe3f5';g.shadowBlur=10;g.lineWidth=7;g.lineCap='round';g.strokeStyle='#4fe3f5';[-27,27].forEach(dx=>{g.beginPath();g.arc(X+dx*k,Y+8*k,13*k,Math.PI,0);g.stroke()});g.restore();
+  })();
+  text('Cartão do LLM',300,150,68,'#fff',800,'Bricolage Grotesque','left',640);
+  text('Robô das Palavras · Bolhia',302,200,30,'#ffc928',700,'Atkinson Hyperlegible','left',640);
+  box(W-330,100,230,90,20,'#fff');text('CNA',W-215,168,56,'#1d1a3d',800,'Bricolage Grotesque','center');
+  text('Este cartão celebra que',W/2,285,28,'#55547a',500,'Atkinson Hyperlegible','center');
+  const name=$('kid').value.trim();
+  if(name)text(name,W/2,360,66,'#5b32c4',800,'Bricolage Grotesque','center',1000);
+  g.fillStyle='#ffc928';g.fillRect(W/2-380,375,760,8);g.fillStyle='#5b32c4';g.fillRect(W/2-380,375,760,3);
+  text(`virou ${$('ttl').value} e treinou um robô com:`,W/2,425,28,'#55547a',500,'Atkinson Hyperlegible','center',W-200);
+  // livros que o robô leu
+  const ids=trained?trained.ids:[],bw=190,gap=20,tot=ids.length*bw+(ids.length-1)*gap;
+  ids.forEach((id,i)=>{const b=BYID[id],x=W/2-tot/2+i*(bw+gap);box(x,448,bw,58,18,b.cor);box(x+4,452,bw-8,50,15,'#fff');text(b.ic+' '+b.nome,x+bw/2,488,28,'#1d1a3d',800,'Atkinson Hyperlegible','center',bw-20)});
+  // frase gerada pelo robô
+  let frase='';try{if(trained)frase=sentenceOf(greedy(trained.model,prompt.w))}catch(e){}
+  if(frase){box(110,528,W-220,82,22,'#00000014');box(110,522,W-220,82,22,'#1e56b8');box(116,528,W-232,70,18,'#fff');
+    text('🤖 Meu robô completou:',140,572,24,'#1e56b8',800,'Atkinson Hyperlegible','left',330);text('“'+frase+'”',480,574,32,'#1d1a3d',800,'Atkinson Hyperlegible','left',W-640)}
+  // selos das 4 missões
+  const M=[['📚','Livros'],['🔮','Previsão'],['🎯','3 passos'],['🌍','Comparação']],MC=['#5b32c4','#1e56b8','#b4286e','#1d7a55'],sw=250,sg=22,sx=W/2-(4*sw+3*sg)/2;
+  M.forEach(([ic,t],i)=>{const x=sx+i*(sw+sg),y=630;g.save();g.translate(x+sw/2,y+30);g.rotate(i%2?.015:-.015);g.translate(-x-sw/2,-y-30);
+    box(x,y+4,sw,60,18,'#00000018');box(x,y,sw,60,18,MC[i]);box(x+5,y+5,sw-10,50,14,'#fff');g.beginPath();g.arc(x+34,y+30,22,0,7);g.fillStyle=MC[i];g.fill();text(ic,x+34,y+40,26,'#fff',700,'Atkinson Hyperlegible','center');
+    text(t,x+66,y+39,26,MC[i],800,'Atkinson Hyperlegible','left',sw-110);star(x+sw-26,y+30,15,'#ffc928',.2);g.restore()});
+  // medalha
+  g.save();g.translate(W-140,330);g.rotate(.15);g.fillStyle='#e8343f';g.beginPath();g.moveTo(-24,32);g.lineTo(-42,88);g.lineTo(-18,76);g.lineTo(-3,94);g.lineTo(6,36);g.fill();g.beginPath();g.moveTo(24,32);g.lineTo(42,88);g.lineTo(18,76);g.lineTo(3,94);g.lineTo(-6,36);g.fill();
+  g.beginPath();g.arc(0,0,46,0,7);g.fillStyle='#ffc928';g.fill();g.lineWidth=5;g.strokeStyle='#fff';g.stroke();g.beginPath();g.arc(0,0,34,0,7);g.strokeStyle='#e0a400';g.lineWidth=3;g.stroke();text('4/4',0,10,28,'#3a1f8f',800,'Bricolage Grotesque','center');g.restore();
+  text('🤖',110,400,60,'#000');g.save();g.translate(W-210,470);g.rotate(.2);text('✨',0,0,50,'#000');g.restore();
+  // assinatura
+  g.fillStyle='#1d1a3d';g.fillRect(110,745,340,2);g.fillRect(W-450,745,340,2);
+  text(new Date().toLocaleDateString('pt-BR'),280,735,26,'#1d1a3d',700,'Atkinson Hyperlegible','center');
+  const prof=$('teacher').value.trim();if(prof)text(prof,W-280,735,26,'#1d1a3d',700,'Atkinson Hyperlegible','center',330);
+  text('Data',280,771,20,'#55547a',500,'Atkinson Hyperlegible','center');text('Professor(a)',W-280,771,20,'#55547a',500,'Atkinson Hyperlegible','center');
+  text('Com a ajuda de Bolhia 🤖',W/2,742,24,'#5b32c4',800,'Atkinson Hyperlegible','center',360);
+}
+['kid','ttl','teacher'].forEach(id=>$(id).addEventListener('input',()=>{drawCard();if(id==='kid'&&$('kid').value.trim())bolhiaSay('Que nome lindo no cartão! 🎫',3500)}));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!$('cardbox').hidden)drawCard()});
+
+/* escolher a pergunta direto na Arena (missão 4 pede 2 perguntas diferentes) */
+function renderQ(){const q=$('qchips');if(!q)return;
+  q.replaceChildren(...PROMPTS.map((p,i)=>{const b=document.createElement('button');b.type='button';b.className='qc';
+    b.textContent=`${compared.has(p.id)?'✅':p.ic} ${p.q}`;b.title=p.q;b.setAttribute('aria-pressed',p===prompt);
+    b.onclick=()=>$('prompts').children[i].click();return b}))}
 
 /* ---------- começa o jogo ---------- */
 renderPrompts();refreshShelf();buildArena();renderSentence();renderOpts();
